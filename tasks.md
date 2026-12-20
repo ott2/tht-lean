@@ -34,6 +34,10 @@
     bezeichne die Menge aller TM-Akzeptoren mit Speicher `G`." So the input alphabet is separate
     from the storage `G`; `k`-Band storage is `k` tapes besides the input, matching our `k` work
     tapes. The two-value claim is about storage only; `Σ_E` is arbitrary.
+  - p. 26 is Beispiel 1.2.12 (2-head TM), whose hypothesis is "Akzeptoren mit k Bändern (ohne
+    separates Eingabeband)": a property of that example, not the general model; the parenthesis
+    implies the default has a separate input tape. Remove the PR's p. 26 caveat (module
+    docstring line 33, registry scope, PR body): the input-tape question is settled.
 - Faithful option: generalize the simulator's alphabet from `Bool` to any `Δ` with an input
   embedding and one storage symbol (`BlockCode` into `Option Δ`), storage `{□, s}` as a run
   invariant, so `Σ_E` needn't be binary. Otherwise state binary `Σ_E` as a deviation.
