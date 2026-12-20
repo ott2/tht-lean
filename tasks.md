@@ -47,7 +47,12 @@
     `S`-bounded iff `S_M ≤ S`. Storage only (input excluded), worst case per length (ours is
     per input, more general). Definition 1.1.2: the cells where `M` stores information are
     "genau den Zellen, die während einer Berechnung von einem Kopf betreten werden", i.e.
-    visited cells, as `RunPath.space`. Our space bound is his measure.
+    visited cells, as `RunPath.space`. Then a convention: a cell entered but never left, whose
+    initial blank is not changed, is not counted, so a machine can use no storage at all. Such a
+    cell is the final head cell, so at most one per tape: his ≤ CSLib's ≤ his + `k`. In his
+    measure our bound reads `(2w + 1)(S + k)`, i.e. `O(S)` for `S ≥ 1`. At `S = 0` the block
+    simulation (his sketch too) still sweeps each block, so `O(S)` there needs `O(max S 1)`:
+    a remark in the scope text, not a Lean change.
 - Still to transcribe: the time definition (all inputs, or accepted only?), `L(M)`, the
   TM-Akzeptor model (input head, storage tape geometry), the exact statement of 1.4.10.
 
