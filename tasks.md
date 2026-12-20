@@ -53,6 +53,9 @@
     measure our bound reads `(2w + 1)(S + k)`, i.e. `O(S)` for `S ≥ 1`. At `S = 0` the block
     simulation (his sketch too) still sweeps each block, so `O(S)` there needs `O(max S 1)`:
     a remark in the scope text, not a Lean change.
+  - p. 46 (Def. 1.4.2): `time_M(X)` is the length of the computation; `T`-zeitbeschränkt means
+    `time_M(X) ≤ T(|X|)` for all `X` (strong; for an NTM, the maximum over computations). This
+    matches `ComputesInTimeAndSpace`. "Schwach `T`-zeitbeschränkt" is defined separately.
 - Still to transcribe: the time definition (all inputs, or accepted only?), `L(M)`, the
   TM-Akzeptor model (input head, storage tape geometry), the exact statement of 1.4.10.
 
@@ -94,6 +97,9 @@ pass, `checks/ntr_axioms.lean`):
 
 BGW p. 610 and p. 617: equal families when f is constructible. Not claimed without that.
 Balcázar–Díaz–Gabarró: Andras to give a locator (the pages on file don't cover it).
+Reischuk 1999, p. 46 (Def. 1.4.2): defines both `T`-zeitbeschränkt (every computation, every
+input) and schwach `T`-zeitbeschränkt (an accepting computation of length `≤ T(|X|)` for every
+accepted `X`); a precise locator for the two notions.
 
 **Left:**
 - State weak acceptance for `MultiTapeNTM`: some computation path within `t` halts with output
