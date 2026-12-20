@@ -3,3 +3,6 @@ import CslibFrontier.Computability.Machines.Turing.MultiTape.AlphabetReduction
 #print axioms Turing.MultiTapeTM.ComputableInTimeAndSpace.of_finite_alphabet
 #print axioms Turing.MultiTapeTM.ComputesInTimeAndSpace.alphabetReduce
 #print axioms Turing.MultiTapeTM.alphabetReduce_runFrom
+#print axioms Turing.MultiTapeTM.alphabetReduce_workTapes_ne
+#print axioms Turing.BlockCode.blankZero_twoValued
+#print axioms Turing.Cfg.inputSymbol_map

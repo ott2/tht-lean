@@ -5,10 +5,11 @@
 **Left:**
 - Second review (edemaine, `prs/19067-review-2.md`) is answered on the local branch, not
   pushed: `3e892abd4d` (bib), `83898e7dd5` (two-valued storage, `blankZero`, reuse items),
-  `e4ef32da10` (model against each source, rounds, width-one witness, registry, audit rows).
-  Drafts for Andras: `drafts/19067-reply-2-2026-12-20.md` and the new PR body
-  `drafts/19067-body-2026-12-20.md`; fill their Validation from `bin/pr-checks.sh`, then Andras
-  pushes and posts. After posting, move them to `prs/`.
+  `e4ef32da10` (model against each source, rounds, width-one witness, registry, audit rows),
+  `db4834de28` (`InputMap` module), `03b704afd5` (import). Full checks and axioms pass at
+  `03b704afd5`; the duplicate scans can't run locally (stale `.olean` headers) and are left to
+  CI. Drafts ready for Andras: `drafts/19067-reply-2-2026-12-20.md` and the new PR body
+  `drafts/19067-body-2026-12-20.md`. Andras pushes and posts; then move them to `prs/`.
 - Conventions and per-source correspondences: `conventions.md`; source texts in `sources/`.
 - `SalamonWehar2026`: follow the central entry once `~/bib` files `inbox/afp-multitape.bib`.
 - Watch #19067 for further review and CI; fix on branch `alphabet-reduction`

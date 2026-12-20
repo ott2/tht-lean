@@ -55,8 +55,11 @@ advise "proof lengths (reviewers ask about any proof over 60 lines)" \
   python3 -B scripts/proof_lengths.py --base "$base" --warn-over 60
 advise "hub impact" python3 -B scripts/check_hub_impact.py --base "$base"
 if [ $dups -eq 1 ]; then
-  advise "parallel definitions" python3 -B scripts/parallel_defs.py --base "$base"
-  advise "duplicate statements" python3 -B scripts/parallel_defs.py --theorems --base "$base"
+  # As CI, after the build: the gates above build every changed module, and the unchanged ones
+  # come from the cache, so the whole-library staleness check would only report the latter.
+  advise "parallel definitions" python3 -B scripts/parallel_defs.py --no-build-check --base "$base"
+  advise "duplicate statements" python3 -B scripts/parallel_defs.py --no-build-check --theorems \
+    --base "$base"
 fi
 
 if [ ${#failed[@]} -eq 0 ]; then
