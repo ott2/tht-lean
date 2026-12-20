@@ -42,7 +42,15 @@
   embedding and one storage symbol (`BlockCode` into `Option Δ`), storage `{□, s}` as a run
   invariant, so `Σ_E` needn't be binary. Otherwise state binary `Σ_E` as a deviation.
   (Andras to decide.)
-- Open question: how `S`-space-bounded counts (storage only, presumably).
+  - p. 46: `space_M(X)` counts the storage cells "in denen die Maschine während der Berechnung
+    auf X Information abspeichert (vergleiche Definition 1.1.2)"; `S_M(n) = max over X ∈ Σ_E^n`;
+    `S`-bounded iff `S_M ≤ S`. Storage only (input excluded), worst case per length (ours is
+    per input, more general). But it counts cells *written*, not visited: his hypothesis is
+    weaker than ours (visited ≥ written), our conclusion stronger. Neither form implies the
+    other. Faithful fix: a written-cells measure, simulator writes only inside blocks of cells
+    `tm` writes, so factor `w`. Needs Definition 1.1.2 for "Information abspeichern".
+- Still to transcribe: the time definition (all inputs, or accepted only?), `L(M)`, the
+  TM-Akzeptor model (input head, storage tape geometry), the exact statement of 1.4.10.
 
 ## [hs-binary] Hennie–Stearns over a binary alphabet
 
