@@ -24,6 +24,25 @@ machine with two work tapes in O(T log T).
 - New worktree, stacked on `alphabet-reduction` until #19067 lands.
 - State the class-level corollary and check it against frontier's `DTIME`.
 
+## [ntr] Nondeterministic tape reduction, k work tapes to two
+
+`MultiTapeNTM k Γ Λ` to `MultiTapeNTM 2 Γ' Λ'`; the design is in `drafts/issue-ntr-2026-12-20.md`.
+- **Work tapes.** Tape 1 holds the transcript; tape 2 holds the replay scratch, with an origin mark.
+- **Input and output.** Both are simulated live during the guess.
+- **Checking.** Each work tape is checked by a forward replay, then undone backwards, which restores
+  blank without a clean-up sweep.
+- **Doubling checkpoints.** They bound every path, as frontier's `RunsInTime` needs (Isabelle used
+  weak acceptance; this part is new).
+
+**Left:**
+- Andras posts the issue, then the #4213 reply (`drafts/issue-4213-reply-2-2026-12-20.md`, fill in
+  the issue number); record both in `posts/`.
+- Milestone 1: the transcript factorisation, with no machine (entries chained by `Tr`, input
+  consistent, each tape's projection replays from blank, iff a computation path). New worktree
+  `ntr` from `origin/main`.
+- Milestone 2: the machine, the correspondence of halted paths, and the `RunsInTime` transfer
+  with `c, d` depending only on `k`; a registry entry.
+
 ## [ntm-ar] Nondeterministic alphabet reduction
 
 The same construction over `MultiTapeNTM`; only the decision step chooses.
@@ -42,10 +61,7 @@ The same construction over `MultiTapeNTM`; only the decision step chooses.
 **Left:**
 - Does the Isabelle unary exact-run `time_constructible` imply frontier's `TimeConstructible`
   (t(n) in binary within O(t))? Answer before stating any NTH result.
-- Settle #4213 before any NTH work. Our question: `posts/issue-4213-2026-12-20.md`. Erik Demaine
-  replied (issuecomment-7880239920): ownership unresolved, no published branch; he asks us to open
-  a separate issue for machine-level `MultiTapeNTM` tape reduction (interface, overlap with the
-  landed transcript checker), says nondeterministic AR should reuse #19067's block code, and
-  exact-count speedup can be tracked independently. Draft that issue and a reply for Andras.
+- Don't start the sharp endpoint while #4213 ownership is open (`posts/issue-4213-*.md`; Erik's
+  reply asks for the NTR issue, see `[ntr]`).
 - Frontier's route needs no class-level speedup: `exists_verifier_of_mem_NTIME` gives a linear-time
   verifier, and the diagonal pads certificates to absorb its constant.
