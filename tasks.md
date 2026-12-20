@@ -3,45 +3,18 @@
 ## [ar-pr-review] Respond to review on frontier PR #19067 (alphabet reduction)
 
 **Left:**
-- Second review (edemaine, CHANGES_REQUESTED at `3f058b76f6`, plus a PARTIAL source check):
-  `prs/19067-review-2.md`. To answer:
-  1. Reischuk alphabet: either keep Reischuk as historical credit only (registry, module,
-     theorem) or build a simulator whose work cells use two values `{□, 1}` (Andras to decide).
-     Arora–Barak Claim 1.8: scope the registry/coverage to a native-model milestone unless the
-     start-marker/one-sided-tape/I/O correspondence is checked.
-  2. Document the halting round vs a continuing `3 * w` round (width one: write phase skipped),
-     and that `alphabetReduce_runFrom` drops output outside `range ι`; add a checked width-one
-     witness (leftward move across the origin, then a halt emitting output); bring the PR body in
-     line with the space bound and coverage totals.
-  3. Reuse: `ComputesInTimeAndSpace.runFrom_of_le` at `le_rfl`; `filterMap_toList` via
-     `Option.toList_bind` and `List.filterMap_eq_flatMap_toList`; a shared mapped-input lookup
-     law via `inputAt`/`Cfg.inputSymbol_eq_inputAt` (also serves `inputSymbol_hcfg`) and
-     `val_moveInputPos_eq_moveInputPosNat`; `blockTape` via the interval write of
-     `CopyBlock.writeBlock`; make `State.toSum` and `State.toSum_injective` private.
-- Local, unpushed on `alphabet-reduction`: `3e892abd4d` (the `Reischuk1999` entry we added
-  follows the canonical `Reischuk1999:Grundlagen`). `SalamonWehar2026` has no central entry.
+- Second review (edemaine, `prs/19067-review-2.md`) is answered on the local branch, not
+  pushed: `3e892abd4d` (bib), `83898e7dd5` (two-valued storage, `blankZero`, reuse items),
+  `e4ef32da10` (model against each source, rounds, width-one witness, registry, audit rows).
+  Drafts for Andras: `drafts/19067-reply-2-2026-12-20.md` and the new PR body
+  `drafts/19067-body-2026-12-20.md`; fill their Validation from `bin/pr-checks.sh`, then Andras
+  pushes and posts. After posting, move them to `prs/`.
+- Conventions and per-source correspondences: `conventions.md`; source texts in `sources/`.
+- `SalamonWehar2026`: follow the central entry once `~/bib` files `inbox/afp-multitape.bib`.
 - Watch #19067 for further review and CI; fix on branch `alphabet-reduction`
   (`../cslib-frontier/.worktrees/alphabet-reduction`), push only on Andras's request.
 - The registry entry `multitape-alphabet-reduction` is `review := .recorded`; the independent
   source check is requested on the PR.
-- Reischuk's statement, proof and definitions, verbatim: `sources/Reischuk1999.md`. Findings:
-  - Storage really is `{β, 1}` (proof: "anstelle der 0 das Blanksymbol β"). Plan: a
-    `BlockCode` with blank = all-zero, 0 written as `□`, width `⌈log₂ (|Γ| + 1)⌉`, plus "never
-    writes `some false`"; the generic simulator is unchanged.
-  - Input `Σ_E` is separate from the storage `G` (p. 49); p. 26 is only Beispiel 1.2.12's
-    hypothesis. Reischuk's `k` counts storage tapes, as ours counts work tapes: remove the p. 26
-    caveat (module docstring line 33, registry scope, PR body).
-  - Time is strong (Def. 1.4.2), matching `ComputesInTimeAndSpace`. Space counts visited
-    storage cells (Def. 1.1.2), as `RunPath.space`, except that an untouched final blank cell is
-    not counted: his ≤ CSLib's ≤ his + `k`, so our bound is `O(S)` in his measure for `S ≥ 1`;
-    at `S = 0` no block simulation (his included) keeps zero storage.
-  - Frontier ties input and work alphabets, so a `Bool` machine reads binary input; `Σ_E` is
-    arbitrary in Reischuk.
-- Approach proposed (2026-12-20, awaiting Andras): cite for content (tape count, constant
-  factors, two-value storage), one conventions paragraph in place of per-convention hedges
-  (tape geometry, final-cell discount, per input vs per length, acceptors vs functions, the
-  shared alphabet, `O(S + 1)` at `S = 0`), Arora–Barak as a native-model milestone, no `Δ`
-  generalization.
 
 ## [hs-binary] Hennie–Stearns over a binary alphabet
 
