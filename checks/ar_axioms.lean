@@ -1,3 +1,5 @@
 import CslibFrontier.Computability.Machines.Turing.MultiTape.AlphabetReduction
+#print axioms Turing.MultiTapeTM.exists_computesFunInTimeAndSpace_of_finite_alphabet
 #print axioms Turing.MultiTapeTM.ComputableInTimeAndSpace.of_finite_alphabet
+#print axioms Turing.MultiTapeTM.ComputesInTimeAndSpace.alphabetReduce
 #print axioms Turing.MultiTapeTM.alphabetReduce_runFrom
