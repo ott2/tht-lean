@@ -45,10 +45,9 @@
   - p. 46: `space_M(X)` counts the storage cells "in denen die Maschine während der Berechnung
     auf X Information abspeichert (vergleiche Definition 1.1.2)"; `S_M(n) = max over X ∈ Σ_E^n`;
     `S`-bounded iff `S_M ≤ S`. Storage only (input excluded), worst case per length (ours is
-    per input, more general). But it counts cells *written*, not visited: his hypothesis is
-    weaker than ours (visited ≥ written), our conclusion stronger. Neither form implies the
-    other. Faithful fix: a written-cells measure, simulator writes only inside blocks of cells
-    `tm` writes, so factor `w`. Needs Definition 1.1.2 for "Information abspeichern".
+    per input, more general). Definition 1.1.2: the cells where `M` stores information are
+    "genau den Zellen, die während einer Berechnung von einem Kopf betreten werden", i.e.
+    visited cells, as `RunPath.space`. Our space bound is his measure.
 - Still to transcribe: the time definition (all inputs, or accepted only?), `L(M)`, the
   TM-Akzeptor model (input head, storage tape geometry), the exact statement of 1.4.10.
 
