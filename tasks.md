@@ -42,8 +42,10 @@ The same construction over `MultiTapeNTM`; only the decision step chooses.
 **Left:**
 - Does the Isabelle unary exact-run `time_constructible` imply frontier's `TimeConstructible`
   (t(n) in binary within O(t))? Answer before stating any NTH result.
-- Settle #4213 before any NTH work: watch for replies to our question
-  (`posts/issue-4213-2026-12-20.md`, mentioning Samuel Schlesinger) and decide from the answer what
-  we build (the sharp theorem, or NTR / nondeterministic AR / machine-level speedup as its pieces).
+- Settle #4213 before any NTH work. Our question: `posts/issue-4213-2026-12-20.md`. Erik Demaine
+  replied (issuecomment-7880239920): ownership unresolved, no published branch; he asks us to open
+  a separate issue for machine-level `MultiTapeNTM` tape reduction (interface, overlap with the
+  landed transcript checker), says nondeterministic AR should reuse #19067's block code, and
+  exact-count speedup can be tracked independently. Draft that issue and a reply for Andras.
 - Frontier's route needs no class-level speedup: `exists_verifier_of_mem_NTIME` gives a linear-time
   verifier, and the diagonal pads certificates to absorb its constant.
