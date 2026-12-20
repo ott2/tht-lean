@@ -1,11 +1,14 @@
 # Checklist for a cslib-frontier PR
 
 What a PR from this project has to pass, learned from #19067 (first review:
-`prs/19067-review-1.md`). Run the local checks with
+`prs/19067-review-1.md`). CI runs all of it on every push, so locally check in proportion:
 
-    bin/pr-checks.sh [--dups] <worktree> <merge-base> <Module>...
-
-and the axiom audit with `bin/axioms.sh <worktree> checks/<file>.lean`.
+- **Before opening a PR, or pushing an answer to a review:** the whole local suite,
+  `bin/pr-checks.sh <worktree> <merge-base> <Module>...`, and the axiom audit
+  `bin/axioms.sh <worktree> checks/<file>.lean`; add `--dups` when the change adds or changes
+  public definitions or statements. Then read the reviewer section below against the diff.
+- **Any other push** (a fix, a docstring, a follow-up to a CI notice): build the touched modules
+  with `--wfail --iofail`, plus `lint_style.py` if text changed; leave the rest to CI.
 
 ## Gating: CI fails the PR
 

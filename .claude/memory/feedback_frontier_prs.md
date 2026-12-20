@@ -20,9 +20,11 @@ paragraph + the Claude Code footer); never `gh pr create`.
 **Why:** frontier's main moves many times a day (fleet of agents), so stale branches conflict or
 break at merge; Andras wants to read every public text before it is posted.
 
-Before every push or PR draft, run `bin/pr-checks.sh <worktree> <merge-base> <Module>...`
-and `bin/axioms.sh`, and go through `pr-checklist.md` (tracked, repo root): it records what
-CI gates, what it only advises, and what reviewers demand. The first review of #19067
+Before opening a PR or pushing a review answer, run `bin/pr-checks.sh <worktree>
+<merge-base> <Module>...` and `bin/axioms.sh`, and go through `pr-checklist.md` (tracked,
+repo root): what CI gates, what it only advises, what reviewers demand. For other pushes,
+build only the touched modules; CI runs the rest on every push anyway (Andras, 2026-12-20:
+the whole check before every push is excessive). The first review of #19067
 (2026-12-20) requested changes we could have caught: a cited theorem must prove every bound
 the source states, helpers private by default, no restated library lemmas.
 

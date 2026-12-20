@@ -5,7 +5,7 @@ The Lean port of Andras's ndtht results to cslib-frontier. Notes live here; Lean
 
 ## Project
 - [project-lean-port](project_lean_port.md) — cslib-frontier target, clean break from ndtht, worktree per foundation, credit and authorship rules, PR #19067 state
-- [feedback-frontier-prs](feedback_frontier_prs.md) — merge origin/main into frontier branches early; Andras opens PRs from a drafted description; run bin/pr-checks.sh + pr-checklist.md before every push
+- [feedback-frontier-prs](feedback_frontier_prs.md) — merge origin/main into frontier branches early; Andras opens PRs from a drafted description; full bin/pr-checks.sh + pr-checklist.md before a PR or review answer, otherwise build what changed
 
 ## Working rules
 - [feedback-working-rules](feedback_working_rules.md) — shell (no /tmp, no loops, scripts in bin/), commits (.gitcommit.txt + -F, never rewrite history), one lemma per build, frugal builds
