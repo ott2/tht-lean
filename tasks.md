@@ -22,8 +22,16 @@
   (`../cslib-frontier/.worktrees/alphabet-reduction`), push only on Andras's request.
 - The registry entry `multitape-alphabet-reduction` is `review := .recorded`; the independent
   source check is requested on the PR.
-- Open question from the PR text: whether Reischuk's Theorem 1.4.10 uses the p. 26 machine model
-  (k tapes, no separate input tape).
+- Reischuk, as transcribed by Andras (2026-12-20):
+  - Proof of 1.4.10: binary strings of fixed length `log |Σ|`, "anstelle der 0 das Blanksymbol
+    β". So storage really is `{β, 1}` and the code is over `Σ` with the blank included. Plan:
+    a `BlockCode` with blank = all-zero, 0 written as `□`, width `⌈log₂ (|Γ| + 1)⌉`, plus "never
+    writes `some false`"; the generic simulator is unchanged.
+  - p. 49: `DTimeSpace_G(T,S) = {L ⊆ Σ* | ∃ T-time- and S-space-bounded DTM M ∈ 𝓜_G with
+    L(M) = L}`. Languages over a general `Σ`; frontier ties input and work alphabets, so a
+    `Bool` machine reads binary input: state this as a deviation.
+- Open question: what `𝓜_k` is (p. 26: `k` tapes, no separate input tape?), and how
+  `S`-space-bounded counts the input.
 
 ## [hs-binary] Hennie–Stearns over a binary alphabet
 
