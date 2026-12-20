@@ -32,15 +32,20 @@ the Isabelle weak-acceptance NTR (guess, then verify), with no doubling scheme, 
 first; `drafts/issue-ntr-2026-12-20.md` and `drafts/issue-4213-reply-2-2026-12-20.md` are on
 hold, and the issue draft's doubling scheme is superseded.
 
+**Done on `ntr`** (`e7edfa2f6a`..`11719c1bce`, 6 files, 1227 lines, all with `--wfail`; axioms
+pass, `checks/ntr_axioms.lean`):
+- `exists_simulator_of_halted`: a halted path of time `T` gives a halted path of the simulator of
+  time `≤ (3k+2)T + 2k`, with the output under `Sum.inl`.
+- `exists_halted_of_simulator`: every halted path of the simulator comes from a halted path.
+- `exists_halted_simulator_iff`: the halted outputs agree.
+
 **Left:**
-- Milestone 1 is done (`e7edfa2f6a`, `MultiTape/TapeReduction/Transcript.lean`):
-  - `isRun_iff`: a transcript is a run iff its control checks and every tape replays.
-  - `IsRun.exists_relSeries` and `exists_isRun_of_relSeries`: runs are series of running steps.
-- Next: the per-tape check on one scratch tape (forward replay, then undo through the
-  transcript), as a lemma about `Replays`, before any machine.
-- Then the machine `MultiTapeNTM k Γ Λ → MultiTapeNTM 2 Γ' Λ'`, built on the input embedding `ι`:
-  - halted paths correspond, with mapped output;
-  - an accepting path of time `T` gives one of time `≤ c * T + d`.
+- `Finite` instances for `Phase k Λ` and `Sym k Γ Λ` (needs `Finite (Action k Γ Λ)`).
+- Before a PR, go through `pr-checklist.md`:
+  - make the helpers private where they have no outside caller;
+  - run the `--dups` scans;
+  - add a `references.bib` record for BGW 1970 and a registry entry.
+- Class level: binary alphabet via `[ntm-ar]`, then strong `NTIME` via `[weak-strong]`.
 
 ## [weak-strong] Weak and strong time-bounded acceptance agree for constructible t
 

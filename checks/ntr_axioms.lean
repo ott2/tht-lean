@@ -1,0 +1,6 @@
+import CslibFrontier.Computability.Machines.Turing.MultiTape.TapeReduction
+#print axioms Turing.MultiTapeNTM.TapeReduction.exists_simulator_of_halted
+#print axioms Turing.MultiTapeNTM.TapeReduction.exists_halted_of_simulator
+#print axioms Turing.MultiTapeNTM.TapeReduction.exists_halted_simulator_iff
+#print axioms Turing.MultiTapeNTM.TapeReduction.isRun_iff
+#print axioms Turing.MultiTapeNTM.TapeReduction.undo_replay
