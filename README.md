@@ -33,7 +33,8 @@ submitted there as a pull request:
 - `tasks.md`: what remains to be done.
 - `history/`: dated accounts of the work.
 - `prs/`: filed pull requests, with the description as posted and the diff as filed.
-- `drafts/`: pull request descriptions not yet posted.
+- `posts/`: comments posted on frontier issues, as posted.
+- `drafts/`: pull request descriptions and comments not yet posted.
 - `bin/`, `checks/`: scripts, such as the axiom audit `bin/axioms.sh`.
 - `CLAUDE.md`, `.claude/memory/`: instructions and working rules for Claude Code.
 

@@ -44,7 +44,12 @@ on builds, never push), and the frontier rules in AGENTS.md.
 
 **Check scripts** print `PASS:`/`FAIL:` explicitly; never rely on `$?` alone.
 
-**GitHub posts** drafted by Claude are signed as Claude's and posted from `ott2` only at Andras's
-request, body via `--body-file`. PR descriptions are drafted to `drafts/` for Andras to post;
-once he files one, `git mv` it to `prs/<number>-<slug>.md` with a header (URL, head commit) and
-save the diff as filed beside it (`gh pr diff <number> > prs/<number>-<slug>.diff`).
+**GitHub posts.** The gh token can read anywhere but write only to Andras's own repos, so Andras
+posts to frontier himself, by hand: never try `gh pr create`, `gh issue comment` or similar
+there. Draft every PR description and comment to `drafts/` and sign it as drafted with Claude
+Code. Once he posts, fetch the posted text (`gh pr view` / `gh issue view --json comments`), diff
+it against the draft, and `git mv` the draft into the record with a header (URL, date, head
+commit for a PR):
+- a PR to `prs/<number>-<slug>.md`, with the diff as filed beside it
+  (`gh pr diff <number> > prs/<number>-<slug>.diff`);
+- an issue comment to `posts/issue-<number>-<date>.md`.
