@@ -18,6 +18,8 @@
      law via `inputAt`/`Cfg.inputSymbol_eq_inputAt` (also serves `inputSymbol_hcfg`) and
      `val_moveInputPos_eq_moveInputPosNat`; `blockTape` via the interval write of
      `CopyBlock.writeBlock`; make `State.toSum` and `State.toSum_injective` private.
+- Local, unpushed on `alphabet-reduction`: `3e892abd4d` (the `Reischuk1999` entry we added
+  follows the canonical `Reischuk1999:Grundlagen`). `SalamonWehar2026` has no central entry.
 - Watch #19067 for further review and CI; fix on branch `alphabet-reduction`
   (`../cslib-frontier/.worktrees/alphabet-reduction`), push only on Andras's request.
 - The registry entry `multitape-alphabet-reduction` is `review := .recorded`; the independent
