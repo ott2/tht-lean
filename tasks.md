@@ -3,10 +3,9 @@
 ## [ar-pr-review] Respond to review on frontier PR #19067 (alphabet reduction)
 
 **Left:**
-- The review at `144d3f599a` (`prs/19067-review-1.md`, REQUEST_CHANGES) is answered in
-  `3f058b76f6` (local, unpushed): Andras pushes it, replaces the PR body with
-  `drafts/19067-description-r2.md` and posts `drafts/19067-review-reply.md`; then record both
-  (description edit into `prs/19067-alphabet-reduction.md`, reply into `prs/`).
+- The review at `144d3f599a` (`prs/19067-review-1.md`, REQUEST_CHANGES) is answered by
+  `3f058b76f6` (pushed 2026-12-20). Andras posts `drafts/19067-review-reply.md`, which carries
+  the new Quality pass (the description stays as filed); then record it in `prs/`.
 - Watch #19067 for further review and CI; fix on branch `alphabet-reduction`
   (`../cslib-frontier/.worktrees/alphabet-reduction`), push only on Andras's request.
 - The registry entry `multitape-alphabet-reduction` is `review := .recorded`; the independent

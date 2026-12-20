@@ -1,6 +1,7 @@
 Target: comment on https://github.com/cslib-community/cslib-frontier/pull/19067, replying to the
-REQUEST_CHANGES review by schoppmp-rev-19067 at 144d3f599a. Post after pushing `3f058b76f6`, and
-replace the PR description with `drafts/19067-description-r2.md` at the same time.
+REQUEST_CHANGES review by schoppmp-rev-19067 at 144d3f599a. `3f058b76f6` is pushed. The PR
+description stays as filed; this comment carries the current `Quality pass:` block, which
+policy/review.md accepts from "a later comment by the PR author".
 
 ---
 
@@ -39,5 +40,27 @@ Thank you for the careful review. All three required changes are addressed in `3
 - A trial merge with `main` at `9fe8928fb2` is clean.
 
 The independent source check is still outstanding, as you note.
+
+The description as filed is superseded on three points:
+- the headline is now `exists_computesFunInTimeAndSpace_of_finite_alphabet`;
+- the space is `(2⌈log₂ |Γ|⌉ + 1)S`, no longer derived from the time;
+- the coverage table has been regenerated.
+
+The current quality pass follows.
+
+Quality pass:
+- Q1 Reuse: changed. Now uses `runFrom_succ_eq_step` (replacing the duplicate `runFrom_succ'`), `computesInTimeAndSpace_iff_exists_runPath`, `MultiTapeNTM.RunPath.space_le_sum_card`, `RunPath.mem_visitedByTapeHead` and Mathlib's `Finset.card_biUnion_le`. `runsInSpace_of_halted` and `space_le_mul_time_add_one` are no longer used.
+- Q2 Shipped tactics & combinators: checked. Nothing in `CslibFrontier/Tactic/` applies to step-by-step machine simulation; the proofs use `simp`, `Cfg.ext` and `omega`.
+- Q3 Hypotheses, generality & boundary values: checked.
+  - `[NeZero w]` is needed, and it is omitted wherever it is unused. The new `disp_bounds` uses it, because it is false at `w = 0`.
+  - The headline derives `0 < Nat.clog 2 (card Γ)` from `ι`.
+  - Neither constructibility nor a Boolean range is assumed.
+- Q4 Proof structure, length & imports: changed.
+  - No added proof is over 60 lines; `Simulate.lean` has 288 proof-body lines.
+  - The files are 157, 583 and 194 lines long, and the registry entry 47.
+  - Tactic imports and proof-only imports are private, and the dead-code import scan is clean.
+- Q5 Public surface, callers & faithfulness: changed.
+  - The headline states the `k` work tapes and bounds space in terms of `s`.
+  - The configurations and lemmas inside a round are private. The module docstring of `Simulate.lean` names what it offers: `represents_init`, `round`, `sim_runFrom`, `round_workTapePos` and `workTapePos_runFrom_mem`.
 
 *Drafted with Claude Code (Anthropic); checked and posted by András Z. Salamon.*
