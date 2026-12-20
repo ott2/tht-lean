@@ -46,3 +46,6 @@ AI workers) is to be coordinated later.
 `multitape-alphabet-reduction`; its description and diff as filed are in `prs/`
 (`19067-alphabet-reduction.{md,diff}`).
 See [[feedback-frontier-prs]].
+
+This notes repo is public as `github.com/ott2/tht-lean` (remote `origin`, Apache 2.0) since
+2026-12-20. The gh token has no write access to it, so Andras pushes it himself (`! git push`).
