@@ -30,8 +30,15 @@
   - p. 49: `DTimeSpace_G(T,S) = {L ⊆ Σ* | ∃ T-time- and S-space-bounded DTM M ∈ 𝓜_G with
     L(M) = L}`. Languages over a general `Σ`; frontier ties input and work alphabets, so a
     `Bool` machine reads binary input: state this as a deviation.
-- Open question: what `𝓜_k` is (p. 26: `k` tapes, no separate input tape?), and how
-  `S`-space-bounded counts the input.
+  - Just before (p. 49): "`Σ = Σ_E` sei ein festes endliches Alphabet, `G` ein Speicher. `𝓜_G`
+    bezeichne die Menge aller TM-Akzeptoren mit Speicher `G`." So the input alphabet is separate
+    from the storage `G`; `k`-Band storage is `k` tapes besides the input, matching our `k` work
+    tapes. The two-value claim is about storage only; `Σ_E` is arbitrary.
+- Faithful option: generalize the simulator's alphabet from `Bool` to any `Δ` with an input
+  embedding and one storage symbol (`BlockCode` into `Option Δ`), storage `{□, s}` as a run
+  invariant, so `Σ_E` needn't be binary. Otherwise state binary `Σ_E` as a deviation.
+  (Andras to decide.)
+- Open question: how `S`-space-bounded counts (storage only, presumably).
 
 ## [hs-binary] Hennie–Stearns over a binary alphabet
 
