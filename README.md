@@ -6,14 +6,21 @@ first formalized in Isabelle/HOL, to Lean 4 on top of
 
 The results:
 
-1. **Alphabet reduction and enlargement** for multitape machines. The Isabelle originals are the
-   Archive of Formal Proofs entries
-   [*Multitape Alphabet Reduction*](https://isa-afp.org/entries/Multitape_Alphabet_Reduction.html)
-   and
-   [*Multitape Alphabet Enlargement*](https://isa-afp.org/entries/Multitape_Alphabet_Enlargement.html).
+1. **Alphabet reduction and enlargement** for multitape machines; enlargement is the
+   Hartmanis–Stearns linear-speedup construction.
 2. **Nondeterministic tape reduction** (Book–Greibach–Wegbreit).
 3. **The sharp nondeterministic time hierarchy** (Seiferas–Fischer–Meyer, Žák).
 4. **The deterministic time hierarchy** via the Hennie–Stearns two-tape simulation.
+
+Four parts of the Isabelle formalization are entries in the Archive of Formal Proofs:
+[*Multitape Turing Machine Substrate*](https://isa-afp.org/entries/Multitape_TM_Substrate.html)
+(the machine model),
+[*Multitape Alphabet Reduction*](https://isa-afp.org/entries/Multitape_Alphabet_Reduction.html),
+[*Multitape Alphabet Enlargement*](https://isa-afp.org/entries/Multitape_Alphabet_Enlargement.html)
+and
+[*Multitape Alphabet Roundtrip*](https://isa-afp.org/entries/Multitape_Alphabet_Roundtrip.html)
+(the two composed). The rest is not public yet. The Lean work is not a translation: it builds on
+what was learned in making the Isabelle formalization, on cslib-frontier's own machine model.
 
 This repository holds no Lean code. Each piece of the port is a branch of cslib-frontier,
 submitted there as a pull request:

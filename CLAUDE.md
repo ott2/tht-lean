@@ -7,8 +7,9 @@ Andras's fork and submitted to frontier as a PR.
 
 ## The results being ported
 
-1. **Alphabet reduction / enlargement** (AR/AE). The Isabelle originals are the AFP entries
-   Multitape Alphabet Reduction / Enlargement.
+1. **Alphabet reduction / enlargement** (AR/AE; AE is the linear-speedup construction). Four
+   Isabelle parts are AFP entries: Multitape TM Substrate, Multitape Alphabet Reduction /
+   Enlargement / Roundtrip. NTR and the hierarchies are not public yet.
 2. **Nondeterministic tape reduction** (Book–Greibach–Wegbreit).
 3. **Nondeterministic time hierarchy** (sharp, Seiferas–Fischer–Meyer / Žák form).
 4. **Deterministic time hierarchy** via Hennie–Stearns two-tape simulation.
