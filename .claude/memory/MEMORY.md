@@ -1,0 +1,23 @@
+# ndtht-lean memory
+
+The Lean port of Andras's ndtht results to cslib-frontier. Notes live here; Lean code lives in
+`../cslib-frontier/.worktrees/<foundation>`. Nothing Lean goes into the ndtht repo.
+
+## Project
+- [project-lean-port](project_lean_port.md) — cslib-frontier target, clean break from ndtht, worktree per foundation, credit and authorship rules, PR #19067 state
+- [feedback-frontier-prs](feedback_frontier_prs.md) — merge origin/main into frontier branches early; re-validate only when deps changed; Andras opens PRs from a drafted description
+
+## Working rules
+- [feedback-working-rules](feedback_working_rules.md) — shell (no /tmp, no loops, scripts in bin/), commits (.gitcommit.txt + -F, never rewrite history), one lemma per build, frugal builds
+- [feedback-autonomous](feedback_autonomous.md) — continue autonomously; don't ask "shall I continue?"
+- [feedback-gate-not-decline](feedback_gate_not_decline.md) — a permission-gate denial is usually the auto-gate, not the user's decision
+- [feedback-no-estimates](feedback_no_estimates.md) — no effort or line-count estimates for proofs
+- [feedback-temp-sorries-ok](feedback_temp_sorries_ok.md) — scaffolding sorries are welcome; not a licence to axiomatise
+- [feedback-no-fallback](feedback_no_fallback.md) — never frame work as having an axiomatisation fallback
+- [feedback-weakest-hypotheses](feedback_weakest_hypotheses.md) — weakest hypotheses; a justified generalisation stands without a consumer
+- [feedback-no-sunk-cost](feedback_no_sunk_cost.md) — "already proved" doesn't justify non-uniformity
+- [feedback-trust-the-tree](feedback_trust_the_tree.md) — don't re-verify frozen state; verify what changed
+
+## Records
+- [feedback-tasks-todos-only](feedback_tasks_todos_only.md) — `tasks.md` is forward-facing: action + **Left:** steps; remove done items
+- [feedback-prompt-forward-looking](feedback_prompt_forward_looking.md) — `prompt.md` is an untracked forward-looking resume; narrative goes in `history/`

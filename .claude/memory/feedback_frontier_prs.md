@@ -1,0 +1,25 @@
+---
+name: feedback-frontier-prs
+description: Keep cslib-frontier branches merged with origin/main as far as possible; Andras opens frontier PRs himself from a drafted description, with an AI-assistance paragraph and Claude Code footer
+metadata:
+  type: feedback
+---
+
+Keep every cslib-frontier feature branch current with `origin/main`: fetch and merge main
+(merge, never rebase) at the start of work on a branch, before validation, and before handing
+over a PR draft. After a merge, re-validate **only if main touched what the branch depends on**
+(`git diff --stat` of the merge over the machine model, results tables, registry, toolchain,
+scripts/policy); a merge that brings in only unrelated files needs no rebuild. Andras
+(2026-12-20): re-validating known-validated work is not free on a shared machine.
+
+Andras opens the PRs **manually** and checks the text first. Draft the description into a file
+for him (frontier's `.github/pull_request_template.md` sections, as in frontier PR #5916: Authors
+of new files, Manual impact, Validation stating the main merge it was run at, AI assistance
+paragraph + the Claude Code footer); never `gh pr create`.
+
+**Why:** frontier's main moves many times a day (fleet of agents), so stale branches conflict or
+break at merge; Andras wants to read every public text before it is posted.
+
+**How to apply:** see [[project-lean-port]]. The rule in frontier's AGENTS.md "merge main into a
+PR only for conflicts, CI fixes or landed lower layers" applies to *open* PRs; before a PR is
+opened, merge freely.

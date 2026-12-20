@@ -1,0 +1,980 @@
+diff --git a/CslibFrontier.lean b/CslibFrontier.lean
+index bb310b14fda..c2a9862d968 100644
+--- a/CslibFrontier.lean
++++ b/CslibFrontier.lean
+@@ -3505,6 +3505,7 @@ public import CslibFrontier.Foundations.Data.BitString.List.BinaryOrder
+ public import CslibFrontier.Crypto.Protocols.SigmaProtocol.DualKeyEqualPlaintexts
+ public import CslibFrontier.Computability.PolyTime.Plurality
+ public import CslibFrontier.Crypto.Computational.MerkleTree.Prog
++public import CslibFrontier.Computability.Machines.Turing.MultiTape.AlphabetReduction.Defs
+ public import CslibFrontier.DataStructure.Dictionary.WordRAM.SuccinctWhpBufferTrieProg.Helpers
+ public import CslibFrontier.Computability.Distributed.Paxos.Liveness.Duelling
+ public import CslibFrontier.Probability.PMF.NonsingularMatrix
+@@ -9766,6 +9767,7 @@ public import CslibFrontier.Computability.Machines.Turing.MultiTape.Encodings.Re
+ public import CslibFrontier.Crypto.Primitives.Curves.ShortWeierstrassRaw
+ public import CslibFrontier.Computability.QueryComplexity.YaoExpected
+ public import CslibFrontier.Algorithms.WordRAM.Hungarian.Programs
++public import CslibFrontier.Computability.Machines.Turing.MultiTape.AlphabetReduction.Simulate
+ public import CslibFrontier.Probability.PairwiseIndependentHash.Mixing
+ public import CslibFrontier.Crypto.Computational.MLDSA.FIPS204
+ public import CslibFrontier.Crypto.Protocols.BCS.ROM.State
+@@ -18826,6 +18828,7 @@ public import CslibFrontier.Languages.Probabilistic.Oracle.LazyDraw
+ public import CslibFrontier.GameTheory.Mechanism.Bayesian
+ public import CslibFrontier.Computability.Complexity.Problems.NCL.HWord.Rows
+ public import CslibFrontier.Computability.Machines.Turing.MultiTape.BlockComputation.QueryReplaySupplierChunkInit
++public import CslibFrontier.Computability.Machines.Turing.MultiTape.AlphabetReduction
+ public import CslibFrontier.Algorithms.WordRAM.SparseLinearAlgebra.KrylovWiedemann.Algebra
+ public import CslibFrontier.Crypto.Computational.MAC.EncryptedBirthday
+ public import CslibFrontier.Computability.PCP.ReedSolomonLeafCheck
+diff --git a/CslibFrontier/Computability/Machines/Turing/MultiTape/AlphabetReduction.lean b/CslibFrontier/Computability/Machines/Turing/MultiTape/AlphabetReduction.lean
+new file mode 100644
+index 00000000000..6fefd835b50
+--- /dev/null
++++ b/CslibFrontier/Computability/Machines/Turing/MultiTape/AlphabetReduction.lean
+@@ -0,0 +1,158 @@
++/-
++Copyright (c) 2026 András Z. Salamon. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: András Z. Salamon
++-/
++module
++-- upstream: candidate
++
++public import CslibFrontier.Computability.Machines.Turing.MultiTape.AlphabetReduction.Simulate
++public import CslibFrontier.Computability.Machines.Turing.MultiTape.TapeLemmas
++public import Mathlib.Data.Nat.Log
++import Mathlib.Data.Fintype.BigOperators
++import Mathlib.Data.Fintype.EquivFin
++
++/-!
++# Alphabet reduction
++
++A machine with `k` work tapes over a finite alphabet `Γ`, whose input is binary (embedded in `Γ`
++by `ι : Bool ↪ Γ`), is simulated by a machine with `k` work tapes over `Bool` in `3 * w` steps
++per step, where `w = ⌈log₂ |Γ|⌉` is the width of a binary block code for `Γ`
++(`Turing.MultiTapeTM.alphabetReduce`). The simulator reads the same input unencoded, and emits
++`ι⁻¹` of each output symbol of the original machine in the image of `ι`.
++
++This is the *Alphabet-Reduktion* of [Reischuk, Theorem 1.4.10][Reischuk1999], with an explicit
++constant. In translation, Reischuk states that every language in `DTimeSpace_k(T, S)` can be
++accepted by an `O(T)`-time-bounded and `O(S)`-space-bounded `k`-tape DTM that uses only a
++two-element alphabet, such as `{β, 1}`, in its storage, where his proof calls `β` the blank
++symbol. Here a function with binary input and output encodings, computed within time `T` by a
++machine with `k` work tapes over `Γ`, is computed by a machine with `k` work tapes over `Bool`
++within time `3 ⌈log₂ |Γ|⌉ T` and space `k (3 ⌈log₂ |Γ|⌉ T + 1)`. The space bound is derived from
++the time bound. As everywhere in this library, the work tapes have a blank besides their
++symbols, so their alphabet is `{□, 0, 1}`, one symbol more than Reischuk's. Reischuk introduces
++`k`-tape machines (p. 26) with no separate input tape; here the input tape is separate from the
++`k` work tapes.
++
++The block code, which maps the blank to an all-blank block, is that of the Isabelle/HOL entry
++[Multitape Alphabet Reduction][SalamonWehar2026]. That entry also covers nondeterministic
++machines, on `k` tapes (the input included) that are infinite in one direction with a left-end
++marker. It processes one tape at a time, so a step takes `k (5w + 2) + 2` steps for
++`w = ⌈log₂ |Γ|⌉`, within `(6k + 1) w`. Here the tapes are infinite in both directions, the binary
++input is read unencoded and all heads move together, so a step takes `3w` steps for any number
++of tapes. [Arora and Barak, Claim 1.8][AroraBarak07]
++state the same reduction, over `{0, 1, □, ▷}` within `4 ⌈log |Γ|⌉ T`.
++
++## Main definitions
++
++* `Turing.BlockCode.binary`: a binary block code of width `w` for an alphabet of at most `2 ^ w`
++  symbols.
++
++## Main results
++
++* `Turing.MultiTapeTM.alphabetReduce_runFrom`: the simulator halts within `3 * w * t` steps when
++  the original machine halts within `t` steps, with the corresponding output.
++* `Turing.MultiTapeTM.ComputesInTimeAndSpace.alphabetReduce`: the same for computations.
++* `Turing.MultiTapeTM.ComputableInTimeAndSpace.of_finite_alphabet`: a function computed by a
++  machine over a finite alphabet, with finitely many states, is computable by a binary machine
++  within `3 ⌈log₂ |Γ|⌉` times the time.
++
++## References
++
++* [K. R. Reischuk, *Komplexitätstheorie, Band I: Grundlagen*][Reischuk1999]
++* [A. Z. Salamon, M. Wehar, *Multitape Alphabet Reduction*, Archive of Formal
++  Proofs][SalamonWehar2026]
++* [S. Arora, B. Barak, *Computational Complexity: A Modern Approach*, web draft
++  2007-01-08][AroraBarak07]
++-/
++
++@[expose] public section
++
++namespace Turing
++
++namespace BlockCode
++
++variable {Γ : Type*} [Fintype Γ]
++
++/-- A binary block code of width `w` for an alphabet of at most `2 ^ w` symbols: each symbol is a
++block of `w` bits, and the blank is `w` blanks. -/
++noncomputable def binary (w : ℕ) [NeZero w] (h : Fintype.card Γ ≤ 2 ^ w) : BlockCode Γ w :=
++  let e : Γ ↪ (Fin w → Bool) := Classical.choice (Function.Embedding.nonempty_of_card_le
++    (by rw [Fintype.card_fun, Fintype.card_bool, Fintype.card_fin]; exact h))
++  { enc := fun a => match a with
++      | none => fun _ => none
++      | some a => fun j => some (e a j)
++    enc_none := rfl
++    injective := by
++      rintro (_ | a) (_ | a') h
++      · rfl
++      · exact absurd (congrFun h 0) (by simp)
++      · exact absurd (congrFun h 0) (by simp)
++      · congr
++        refine e.injective (funext fun j => ?_)
++        simpa using congrFun h j }
++
++end BlockCode
++
++namespace MultiTapeTM
++
++open AlphabetReduction
++
++variable {k w : ℕ} [NeZero w] {Γ Q : Type*} {tm : MultiTapeTM k Γ Q} {ι : Bool ↪ Γ}
++  {b : BlockCode Γ w} {x : List Bool}
++
++/-- **Alphabet reduction, runs.** If `tm` has halted after `t` steps on `x.map ι`, the simulator
++has halted after `3 * w * t` steps on `x`, with the output of `tm` mapped back by `ι`. -/
++theorem alphabetReduce_runFrom {t : ℕ} (hhalt : (tm.runFrom (tm.initCfg (x.map ι)) t).Halted) :
++    ((tm.alphabetReduce ι b).runFrom ((tm.alphabetReduce ι b).initCfg x) (3 * w * t)).Halted ∧
++      ((tm.alphabetReduce ι b).runFrom ((tm.alphabetReduce ι b).initCfg x) (3 * w * t)).output =
++        (tm.runFrom (tm.initCfg (x.map ι)) t).output.filterMap (Function.partialInv ι) := by
++  rcases sim_runFrom (Or.inl (represents_init (tm := tm) (b := b))) t with hR | ⟨-, hs', hout⟩
++  · refine ⟨?_, hR.output⟩
++    rw [Cfg.Halted, hR.state, hhalt]
++    rfl
++  · exact ⟨hs', hout⟩
++
++omit [NeZero w] in
++lemma filterMap_partialInv_map (y : List Bool) :
++    (y.map ι).filterMap (Function.partialInv ι) = y := by
++  simp [List.filterMap_map, Function.partialInv_left ι.injective]
++
++/-- **Alphabet reduction, computations.** A computation of `tm` from `x.map ι` to `y.map ι` within
++time `t` is a computation of the simulator from `x` to `y` within time `3 * w * t`. -/
++theorem ComputesInTimeAndSpace.alphabetReduce {y : List Bool} {t s : ℕ}
++    (h : tm.ComputesInTimeAndSpace (x.map ι) (y.map ι) t s) :
++    (tm.alphabetReduce ι b).ComputesInTimeAndSpace x y (3 * w * t) (k * (3 * w * t + 1)) := by
++  obtain ⟨⟨u, hu, hout⟩, htime, -⟩ := h
++  have hhalt := runsInTime_iff_halted.mp htime
++  have hrun : tm.runFrom (tm.initCfg (x.map ι)) t = tm.runFrom (tm.initCfg (x.map ι)) u := by
++    rcases le_total t u with htu | hut
++    · exact (runFrom_eq_of_halt tm _ htu hhalt).symm
++    · exact runFrom_eq_of_halt tm _ hut hu
++  obtain ⟨hhalt', hout'⟩ := alphabetReduce_runFrom (b := b) hhalt
++  rw [hrun, hout, filterMap_partialInv_map] at hout'
++  exact ⟨⟨_, hhalt', hout'⟩, runsInTime_of_halted hhalt',
++    runsInSpace_of_halted hhalt' (MultiTapeNTM.RunPath.space_le_mul_time_add_one _)⟩
++
++/-- **Alphabet reduction** [Reischuk, Theorem 1.4.10][Reischuk1999]. A function computed within
++time `t` by a machine with finitely many states over a finite alphabet `Γ`, on inputs and outputs
++embedded by `ι : Bool ↪ Γ`, is computable by a binary machine with the same number of work tapes
++within time `3 * ⌈log₂ |Γ|⌉ * t`. See the module docstring for the deviations from the source. -/
++theorem ComputableInTimeAndSpace.of_finite_alphabet {α β : Type*} {f : α → β}
++    {encIn : α ↪ List Bool} {encOut : β ↪ List Bool} {Γ Q : Type} [Fintype Γ] [Finite Q]
++    (ι : Bool ↪ Γ) (tm : MultiTapeTM k Γ Q) {t s : α → ℕ}
++    (h : ∀ a, tm.ComputesInTimeAndSpace ((encIn a).map ι) ((encOut (f a)).map ι) (t a) (s a)) :
++    ComputableInTimeAndSpace f encIn encOut (fun a => 3 * Nat.clog 2 (Fintype.card Γ) * t a)
++      fun a => k * (3 * Nat.clog 2 (Fintype.card Γ) * t a + 1) := by
++  have hpos : 0 < Nat.clog 2 (Fintype.card Γ) := by
++    refine Nat.clog_pos one_lt_two ?_
++    have := Fintype.card_le_of_embedding ι
++    simp only [Fintype.card_bool] at this
++    omega
++  have : NeZero (Nat.clog 2 (Fintype.card Γ)) := ⟨hpos.ne'⟩
++  exact ⟨k, _, inferInstance,
++    tm.alphabetReduce ι (BlockCode.binary _ (Nat.le_pow_clog one_lt_two _)),
++    fun a => (h a).alphabetReduce⟩
++
++end MultiTapeTM
++
++end Turing
+diff --git a/CslibFrontier/Computability/Machines/Turing/MultiTape/AlphabetReduction/Defs.lean b/CslibFrontier/Computability/Machines/Turing/MultiTape/AlphabetReduction/Defs.lean
+new file mode 100644
+index 00000000000..104657ddd0f
+--- /dev/null
++++ b/CslibFrontier/Computability/Machines/Turing/MultiTape/AlphabetReduction/Defs.lean
+@@ -0,0 +1,157 @@
++/-
++Copyright (c) 2026 András Z. Salamon. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: András Z. Salamon
++-/
++module
++-- upstream: candidate
++
++public import CslibFrontier.Computability.Machines.Turing.MultiTape.Deterministic
++public import Mathlib.Data.Fintype.Option
++public import Mathlib.Data.Fintype.Pi
++public import Mathlib.Data.Fintype.Sum
++public import Mathlib.Data.Fintype.Prod
++public import Mathlib.Basic.Finite.Prod
++public import Mathlib.Basic.Finite.Sum
++public import Mathlib.Logic.Function.Basic
++
++/-!
++# The alphabet-reduction machine
++
++`Turing.MultiTapeTM.alphabetReduce tm ι b` simulates a machine `tm` over a finite alphabet `Γ` by
++a machine over `Bool` with the same number of work tapes. The input of `tm` is binary, embedded in
++`Γ` by `ι : Bool ↪ Γ`; the simulator reads the same input unencoded.
++
++Each cell of a work tape of `tm` becomes a block of `w` cells, written with a blank-preserving
++block code `b : Turing.BlockCode Γ w`: the blank becomes `w` blanks, so a blank tape of `tm` is a
++blank tape of the simulator and no initialization is needed. The block of cell `p` occupies cells
++`w * p, …, w * p + w - 1`, and the head on cell `p` of `tm` is on cell `w * p` of the simulator.
++
++A step of `tm` is simulated in a round of exactly `3 * w` steps, on all work tapes at once:
++
++* `read`: `w` steps to the right collect each block. The last of them reads the last cell, looks up
++  the action of `tm`, moves the input head, emits the output symbol (mapped back by `ι`) and writes
++  the last cell of each new block, moving left.
++* `write`: `w - 1` steps to the left write the other cells of each new block.
++* `move`: `w + 1` steps move each head from just left of its block to the block `tm` moves to.
++
++A halting action of `tm` halts the simulator at its decision step.
++
++## Main definitions
++
++* `Turing.BlockCode`: a blank-preserving injective block code.
++* `Turing.MultiTapeTM.AlphabetReduction.State`: the control states of the simulator.
++* `Turing.MultiTapeTM.alphabetReduce`: the simulator.
++-/
++
++@[expose] public section
++
++namespace Turing
++
++/-- A blank-preserving block code of width `w`: each tape symbol of `Γ`, or the blank `none`,
++becomes `w` cells over `Option Bool`, and the blank becomes `w` blanks. -/
++structure BlockCode (Γ : Type*) (w : ℕ) where
++  /-- The block of a cell. -/
++  enc : Option Γ → Fin w → Option Bool
++  /-- The block of a blank cell is blank. -/
++  enc_none : enc none = fun _ => none
++  /-- Distinct cells have distinct blocks. -/
++  injective : Function.Injective enc
++
++namespace BlockCode
++
++variable {Γ : Type*} {w : ℕ} (b : BlockCode Γ w)
++
++/-- The cell a block encodes; a block that encodes no cell decodes as a blank. -/
++noncomputable def dec (cells : Fin w → Option Bool) : Option Γ :=
++  (Function.partialInv b.enc cells).getD none
++
++@[simp]
++lemma dec_enc (a : Option Γ) : b.dec (b.enc a) = a := by
++  simp [dec, Function.partialInv_left b.injective]
++
++end BlockCode
++
++namespace MultiTapeTM
++
++namespace AlphabetReduction
++
++/-- The control states of the simulator. `read q j buf` is about to read cell `j` of each block,
++with `buf` holding the cells read so far. `write q j wr d` is about to write cell `j` of each new
++block, `wr` being the writes of the action of `tm` and `d` its head moves. `move q c d` has taken
++`c` steps of the move phase. In each case `q` is the state of `tm`, before the step in `read`
++and after it otherwise. -/
++inductive State (k w : ℕ) (Γ Q : Type*) where
++  | read (q : Q) (j : Fin w) (buf : Fin k → Fin w → Option Bool)
++  | write (q : Q) (j : Fin w) (wr : Fin k → Option (Option Γ)) (d : Fin k → SignType)
++  | move (q : Q) (c : Fin (w + 1)) (d : Fin k → SignType)
++
++variable {k w : ℕ} {Γ Q : Type*}
++
++/-- The states, as a sum of products. -/
++def State.toSum : State k w Γ Q →
++    (Q × Fin w × (Fin k → Fin w → Option Bool)) ⊕
++      (Q × Fin w × (Fin k → Option (Option Γ)) × (Fin k → SignType)) ⊕
++        (Q × Fin (w + 1) × (Fin k → SignType))
++  | .read q j buf => .inl (q, j, buf)
++  | .write q j wr d => .inr (.inl (q, j, wr, d))
++  | .move q c d => .inr (.inr (q, c, d))
++
++lemma State.toSum_injective : Function.Injective (State.toSum : State k w Γ Q → _) := by
++  rintro (_ | _ | _) (_ | _ | _) h <;> simp_all [State.toSum]
++
++instance [Finite Γ] [Finite Q] : Finite (State k w Γ Q) :=
++  Finite.of_injective _ State.toSum_injective
++
++/-- The state after writing cell `j` of each new block: write cell `j - 1`, or after cell `0`
++start the move phase. -/
++def afterWrite (q : Q) (j : Fin w) (wr : Fin k → Option (Option Γ)) (d : Fin k → SignType) :
++    State k w Γ Q :=
++  if h : j.val = 0 then .move q 0 d else .write q ⟨j.val - 1, by omega⟩ wr d
++
++/-- The write instruction for cell `j` of a new block, given the write instruction of `tm`. -/
++def writeCell (b : BlockCode Γ w) (wr : Option (Option Γ)) (j : Fin w) : Option (Option Bool) :=
++  wr.map fun a => b.enc a j
++
++/-- The head move at step `c` of the move phase, for a head of `tm` moving by `d`. The head starts
++just left of its block, so it moves left `w - 1` times, right once, or right `w + 1` times. -/
++def moveStep (w : ℕ) (c : Fin (w + 1)) : SignType → SignType
++  | .neg => if c.val + 1 < w then .neg else .zero
++  | .zero => if c.val = 0 then .pos else .zero
++  | .pos => .pos
++
++/-- The empty read buffer. -/
++def emptyBuf : Fin k → Fin w → Option Bool := fun _ _ => none
++
++variable [NeZero w]
++
++/-- The transition function of the simulator. -/
++noncomputable def transition (tm : MultiTapeTM k Γ Q) (ι : Bool ↪ Γ) (b : BlockCode Γ w) :
++    State k w Γ Q → Option Bool → (Fin k → Option Bool) → Action k Bool (State k w Γ Q)
++  | .read q j buf, inp, work =>
++    if h : j.val + 1 < w then
++      ⟨0, fun _ => (none, .pos), none,
++        some (.read q ⟨j.val + 1, h⟩ fun i => Function.update (buf i) j (work i))⟩
++    else
++      let a := tm.tr q (inp.map ι) fun i => b.dec (Function.update (buf i) j (work i))
++      ⟨a.inputTape, fun i => (writeCell b (a.workTapes i).1 j, .neg),
++        a.output.bind (Function.partialInv ι),
++        a.state.map fun q' => afterWrite q' j (fun i => (a.workTapes i).1)
++          fun i => (a.workTapes i).2⟩
++  | .write q j wr d, _, _ =>
++    ⟨0, fun i => (writeCell b (wr i) j, .neg), none, some (afterWrite q j wr d)⟩
++  | .move q c d, _, _ =>
++    ⟨0, fun i => (none, moveStep w c (d i)), none,
++      some (if h : c.val = w then .read q 0 emptyBuf else .move q ⟨c.val + 1, by omega⟩ d)⟩
++
++end AlphabetReduction
++
++open AlphabetReduction in
++/-- The simulator of `tm` over `Bool`, with blocks written by `b`; see the module docstring. -/
++noncomputable def alphabetReduce {k w : ℕ} [NeZero w] {Γ Q : Type*} (tm : MultiTapeTM k Γ Q)
++    (ι : Bool ↪ Γ) (b : BlockCode Γ w) : MultiTapeTM k Bool (State k w Γ Q) :=
++  ofTr (.read tm.q₀ 0 emptyBuf) (transition tm ι b)
++
++end MultiTapeTM
++
++end Turing
+diff --git a/CslibFrontier/Computability/Machines/Turing/MultiTape/AlphabetReduction/Simulate.lean b/CslibFrontier/Computability/Machines/Turing/MultiTape/AlphabetReduction/Simulate.lean
+new file mode 100644
+index 00000000000..ef7c7be9a8b
+--- /dev/null
++++ b/CslibFrontier/Computability/Machines/Turing/MultiTape/AlphabetReduction/Simulate.lean
+@@ -0,0 +1,504 @@
++/-
++Copyright (c) 2026 András Z. Salamon. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: András Z. Salamon
++-/
++module
++-- upstream: candidate
++
++public import CslibFrontier.Computability.Machines.Turing.MultiTape.AlphabetReduction.Defs
++import Mathlib.Tactic.Linarith
++import Mathlib.Tactic.Ring
++
++/-!
++# One round of the alphabet-reduction machine
++
++A configuration `c'` of `Turing.MultiTapeTM.alphabetReduce tm ι b` on input `x` represents a
++configuration `c` of `tm` on input `x.map ι` (`Turing.MultiTapeTM.AlphabetReduction.Represents`)
++when both are in the same state of `tm`, at the start of a round, with the same input head
++position and the output of `c` mapped back by `ι`, and each work tape of `c'` holds the blocks of
++the corresponding work tape of `c`, with its head on the first cell of the block of the head of
++`c`.
++
++## Main results
++
++* `Turing.MultiTapeTM.AlphabetReduction.represents_init`: initial configurations represent each
++  other.
++* `Turing.MultiTapeTM.AlphabetReduction.round`: from a represented running configuration, a round
++  of `3 * w` steps reaches a configuration representing the next one, or halts with its output.
++-/
++
++@[expose] public section
++
++namespace Turing.MultiTapeTM.AlphabetReduction
++
++variable {k w : ℕ} {Γ Q : Type*}
++
++/-- The tape `T` holds the blocks of the cells of `G`. -/
++def BlockRel (b : BlockCode Γ w) (T : ℤ → Option Bool) (G : ℤ → Option Γ) : Prop :=
++  ∀ (p : ℤ) (r : Fin w), T (w * p + r) = b.enc (G p) r
++
++/-- The tape `T` with the cells from `m` on of the block starting at `base` rewritten by the write
++instruction `wr`. -/
++def blockTape (b : BlockCode Γ w) (T : ℤ → Option Bool) (base : ℤ) (wr : Option (Option Γ))
++    (m : ℕ) : ℤ → Option Bool :=
++  match wr with
++  | none => T
++  | some a => fun z =>
++    if h : base + m ≤ z ∧ (z - base).toNat < w then b.enc a ⟨(z - base).toNat, h.2⟩ else T z
++
++/-- How far a head of `tm` moving by `d` has moved after `c` steps of the move phase. -/
++def disp (w c : ℕ) : SignType → ℤ
++  | .neg => -(min c (w - 1) : ℕ)
++  | .zero => (min c 1 : ℕ)
++  | .pos => c
++
++variable [NeZero w] {tm : MultiTapeTM k Γ Q} {ι : Bool ↪ Γ} {b : BlockCode Γ w} {x : List Bool}
++
++/-- The configuration `c'` represents the configuration `c` of `tm`; see the module docstring. -/
++structure Represents (b : BlockCode Γ w) (ι : Bool ↪ Γ) (c : Cfg k Γ Q (x.map ι))
++    (c' : Cfg k Bool (State k w Γ Q) x) : Prop where
++  state : c'.state = c.state.map fun q => .read q 0 emptyBuf
++  inputPos : (c'.inputPos : ℕ) = c.inputPos
++  workTapes : ∀ i, BlockRel b (c'.workTapes i) (c.workTapes i)
++  workTapePos : ∀ i, c'.workTapePos i = w * c.workTapePos i
++  output : c'.output = c.output.filterMap (Function.partialInv ι)
++
++/-- The configuration `c'` represents `c`, or both have halted with corresponding outputs. -/
++def Sim (b : BlockCode Γ w) (ι : Bool ↪ Γ) (c : Cfg k Γ Q (x.map ι))
++    (c' : Cfg k Bool (State k w Γ Q) x) : Prop :=
++  Represents b ι c c' ∨
++    c.state = none ∧ c'.state = none ∧ c'.output = c.output.filterMap (Function.partialInv ι)
++
++lemma represents_init : Represents b ι (tm.initCfg (x.map ι)) ((tm.alphabetReduce ι b).initCfg x) :=
++  { state := rfl
++    inputPos := rfl
++    workTapes := fun i p r => by simp [MultiTapeNTM.initCfg, b.enc_none]
++    workTapePos := fun i => by simp [MultiTapeNTM.initCfg]
++    output := rfl }
++
++omit [NeZero w] in
++/-- The input symbols of configurations with the same input head position. -/
++lemma inputSymbol_eq_map {c : Cfg k Γ Q (x.map ι)} {c' : Cfg k Bool (State k w Γ Q) x}
++    (h : (c'.inputPos : ℕ) = c.inputPos) : c.inputSymbol = c'.inputSymbol.map ι := by
++  unfold Cfg.inputSymbol
++  by_cases h₀ : (c'.inputPos : ℕ) = 0
++  · simp [Fin.ext_iff, h₀, ← h]
++  by_cases h₁ : (c'.inputPos : ℕ) = x.length + 1
++  · simp [Fin.ext_iff, h₁, ← h]
++  · simp [Fin.ext_iff, h₀, h₁, ← h]
++
++/-- A step of the simulator from a running configuration. -/
++lemma step_eq (c' : Cfg k Bool (State k w Γ Q) x) {s : State k w Γ Q} (hs : c'.state = some s) :
++    (tm.alphabetReduce ι b).step c' =
++      (transition tm ι b s c'.inputSymbol c'.workTapeSymbols).apply c' := by
++  rw [step_of_state hs, alphabetReduce, tr_ofTr]
++
++/-! ### The read phase -/
++
++/-- The configuration about to read cell `j` of each block, from the start `c'` of the round. -/
++def readCfg (c' : Cfg k Bool (State k w Γ Q) x) (q : Q) (j : ℕ) (hj : j < w) :
++    Cfg k Bool (State k w Γ Q) x :=
++  { c' with
++    state := some (.read q ⟨j, hj⟩ fun i r =>
++      if r.val < j then c'.workTapes i (c'.workTapePos i + r) else none)
++    workTapePos := fun i => c'.workTapePos i + j }
++
++lemma readCfg_zero (c' : Cfg k Bool (State k w Γ Q) x) {q : Q}
++    (h : c'.state = some (.read q 0 emptyBuf)) :
++    readCfg c' q 0 (NeZero.pos w) = c' := by
++  refine Cfg.ext ?_ rfl rfl (funext fun i => by simp [readCfg]) rfl
++  simp only [readCfg, h]
++  rfl
++
++lemma step_readCfg (c' : Cfg k Bool (State k w Γ Q) x) (q : Q) (j : ℕ) (hj : j + 1 < w) :
++    (tm.alphabetReduce ι b).step (readCfg c' q j (by omega)) = readCfg c' q (j + 1) hj := by
++  rw [step_eq _ rfl]
++  simp only [transition, hj, ↓reduceDIte]
++  refine Cfg.ext ?_ (by simp [readCfg]) (by simp [readCfg]) (funext fun i => ?_)
++    (by simp [readCfg])
++  · simp only [Action.apply_state, readCfg, Option.some.injEq, State.read.injEq, true_and]
++    funext i r
++    by_cases hr : r = ⟨j, by omega⟩
++    · subst hr
++      simp [Cfg.workTapeSymbols]
++    · have : r.val ≠ j := fun h => hr (Fin.ext h)
++      simp only [ne_eq, hr, not_false_eq_true, Function.update_of_ne]
++      congr 1
++      exact propext (by omega)
++  · simp [readCfg, SignType.cast]
++    omega
++
++lemma runFrom_readCfg (c' : Cfg k Bool (State k w Γ Q) x) (q : Q) (j : ℕ) (hj : j < w) :
++    (tm.alphabetReduce ι b).runFrom (readCfg c' q 0 (NeZero.pos w)) j = readCfg c' q j hj := by
++  induction j with
++  | zero => rfl
++  | succ j ih => rw [runFrom_succ, ih (by omega), step_readCfg]
++
++/-- A run, its first step first. -/
++lemma runFrom_succ' {k : ℕ} {S St : Type*} {inp : List S} {M : MultiTapeTM k S St}
++    (cfg : Cfg k S St inp) (t : ℕ) : M.runFrom cfg (t + 1) = M.runFrom (M.step cfg) t :=
++  Function.iterate_succ_apply _ _ _
++
++/-- A run of no steps. -/
++lemma runFrom_zero' {k : ℕ} {S St : Type*} {inp : List S} {M : MultiTapeTM k S St}
++    (cfg : Cfg k S St inp) : M.runFrom cfg 0 = cfg :=
++  rfl
++
++/-! ### Writing the new blocks -/
++
++omit [NeZero w] in
++/-- The block of `T` from `base` with all its cells rewritten, read on the original tape: none
++of them is past the end of the block. -/
++lemma blockTape_width (T : ℤ → Option Bool) (base : ℤ) (wr : Option (Option Γ)) :
++    blockTape b T base wr w = T := by
++  cases wr with
++  | none => rfl
++  | some a =>
++    funext z
++    simp only [blockTape]
++    split_ifs with h
++    · omega
++    · rfl
++
++/-- The work tape after a write instruction at a position. -/
++def applyWrite {S : Type*} (T : ℤ → Option S) (pos : ℤ) : Option (Option S) → ℤ → Option S
++  | none => T
++  | some s => Function.update T pos s
++
++omit [NeZero w] in
++lemma apply_workTapes {S St : Type*} {inp : List S} (a : Action k S St) (cfg : Cfg k S St inp)
++    (i : Fin k) :
++    (a.apply cfg).workTapes i =
++      applyWrite (cfg.workTapes i) (cfg.workTapePos i) (a.workTapes i).1 := by
++  simp only [Action.apply_workTapes]
++  split <;> simp_all [applyWrite]
++
++omit [NeZero w] in
++/-- Writing cell `m` of a block. -/
++lemma applyWrite_writeCell (T : ℤ → Option Bool) (base : ℤ) (wr : Option (Option Γ)) (m : ℕ)
++    (hm : m < w) :
++    applyWrite (blockTape b T base wr (m + 1)) (base + m) (writeCell b wr ⟨m, hm⟩) =
++      blockTape b T base wr m := by
++  cases wr with
++  | none => rfl
++  | some a =>
++    funext z
++    simp only [applyWrite, writeCell, Option.map_some, blockTape]
++    by_cases hz : z = base + m
++    · subst hz
++      simp only [Function.update_self]
++      split_ifs with h
++      · congr
++        omega
++      · omega
++    · rw [Function.update_of_ne hz]
++      split_ifs <;> first | rfl | omega
++
++/-- A configuration after the decision step of a round that started at `c'`: in state `s`, with
++input head `ip`, output `out`, the cells from `m` on of each new block written, and heads at
++`pos`. -/
++def postCfg (b : BlockCode Γ w) (c' : Cfg k Bool (State k w Γ Q) x) (s : Option (State k w Γ Q))
++    (ip : Fin (x.length + 2)) (out : List Bool) (wr : Fin k → Option (Option Γ)) (m : ℕ)
++    (pos : Fin k → ℤ) : Cfg k Bool (State k w Γ Q) x :=
++  ⟨s, ip, fun i => blockTape b (c'.workTapes i) (c'.workTapePos i) (wr i) m, pos, out⟩
++
++lemma step_write (c' : Cfg k Bool (State k w Γ Q) x) (q' : Q) (j : ℕ) (hj : j < w)
++    (wr : Fin k → Option (Option Γ)) (d : Fin k → SignType) (ip : Fin (x.length + 2))
++    (out : List Bool) :
++    (tm.alphabetReduce ι b).step
++        (postCfg b c' (some (.write q' ⟨j, hj⟩ wr d)) ip out wr (j + 1)
++          fun i => c'.workTapePos i + j) =
++      postCfg b c' (some (afterWrite q' ⟨j, hj⟩ wr d)) ip out wr j
++        fun i => c'.workTapePos i + j - 1 := by
++  rw [step_eq _ rfl]
++  refine Cfg.ext rfl (by simp [transition, postCfg]) (funext fun i => ?_)
++    (funext fun i => by simp [transition, postCfg, SignType.cast]; omega)
++    (by simp [transition, postCfg])
++  rw [apply_workTapes]
++  exact applyWrite_writeCell _ _ _ _ hj
++
++lemma runFrom_write (c' : Cfg k Bool (State k w Γ Q) x) (q' : Q) (wr : Fin k → Option (Option Γ))
++    (d : Fin k → SignType) (ip : Fin (x.length + 2)) (out : List Bool) (j : ℕ) (hj : j < w) :
++    (tm.alphabetReduce ι b).runFrom
++        (postCfg b c' (some (.write q' ⟨j, hj⟩ wr d)) ip out wr (j + 1)
++          fun i => c'.workTapePos i + j) (j + 1) =
++      postCfg b c' (some (.move q' 0 d)) ip out wr 0 fun i => c'.workTapePos i - 1 := by
++  induction j with
++  | zero =>
++    rw [runFrom_one, step_write]
++    simp [afterWrite]
++  | succ j ih =>
++    rw [runFrom_succ', step_write]
++    have hw : afterWrite q' ⟨j + 1, hj⟩ wr d = .write q' ⟨j, by omega⟩ wr d := by
++      simp [afterWrite]
++    have hp : (fun i => c'.workTapePos i + ((j + 1 : ℕ) : ℤ) - 1) =
++        fun i => c'.workTapePos i + (j : ℤ) := by
++      funext i
++      push_cast
++      ring
++    rw [hw, hp, ih (by omega)]
++
++/-! ### Moving the heads -/
++
++/-- The configuration after `c` steps of the move phase. -/
++def moveCfg (b : BlockCode Γ w) (c' : Cfg k Bool (State k w Γ Q) x) (q' : Q) (c : ℕ)
++    (hc : c < w + 1) (wr : Fin k → Option (Option Γ)) (d : Fin k → SignType)
++    (ip : Fin (x.length + 2)) (out : List Bool) : Cfg k Bool (State k w Γ Q) x :=
++  postCfg b c' (some (.move q' ⟨c, hc⟩ d)) ip out wr 0
++    fun i => c'.workTapePos i - 1 + disp w c (d i)
++
++omit [NeZero w] in
++lemma disp_succ (c : ℕ) (hc : c < w + 1) (s : SignType) :
++    disp w c s + (moveStep w ⟨c, hc⟩ s : ℤ) = disp w (c + 1) s := by
++  cases s <;> simp only [disp, moveStep] <;> (try split_ifs) <;> simp [SignType.cast] <;> omega
++
++lemma step_moveCfg (c' : Cfg k Bool (State k w Γ Q) x) (q' : Q) (c : ℕ) (hc : c < w)
++    (wr : Fin k → Option (Option Γ)) (d : Fin k → SignType) (ip : Fin (x.length + 2))
++    (out : List Bool) :
++    (tm.alphabetReduce ι b).step (moveCfg b c' q' c (by omega) wr d ip out) =
++      moveCfg b c' q' (c + 1) (by omega) wr d ip out := by
++  rw [step_eq _ rfl]
++  refine Cfg.ext ?_ (by simp [transition, moveCfg, postCfg])
++    (by simp [transition, moveCfg, postCfg])
++    (funext fun i => ?_) (by simp [transition, moveCfg, postCfg])
++  · simp [transition, moveCfg, postCfg, show c ≠ w by omega]
++  · simp only [moveCfg, postCfg, transition, Action.apply_workTapePos]
++    rw [← disp_succ c (by omega)]
++    ring
++
++lemma runFrom_moveCfg (c' : Cfg k Bool (State k w Γ Q) x) (q' : Q)
++    (wr : Fin k → Option (Option Γ)) (d : Fin k → SignType) (ip : Fin (x.length + 2))
++    (out : List Bool) (c : ℕ) (hc : c < w + 1) :
++    (tm.alphabetReduce ι b).runFrom (moveCfg b c' q' 0 (by omega) wr d ip out) c =
++      moveCfg b c' q' c hc wr d ip out := by
++  induction c with
++  | zero => rfl
++  | succ c ih => rw [runFrom_succ, ih (by omega), step_moveCfg c' q' c (by omega)]
++
++lemma step_moveCfg_last (c' : Cfg k Bool (State k w Γ Q) x) (q' : Q)
++    (wr : Fin k → Option (Option Γ)) (d : Fin k → SignType) (ip : Fin (x.length + 2))
++    (out : List Bool) :
++    (tm.alphabetReduce ι b).step (moveCfg b c' q' w (by omega) wr d ip out) =
++      postCfg b c' (some (.read q' 0 emptyBuf)) ip out wr 0
++        fun i => c'.workTapePos i - 1 + disp w (w + 1) (d i) := by
++  rw [step_eq _ rfl]
++  refine Cfg.ext ?_ (by simp [transition, moveCfg, postCfg])
++    (by simp [transition, moveCfg, postCfg])
++    (funext fun i => ?_) (by simp [transition, moveCfg, postCfg])
++  · simp [transition, moveCfg, postCfg]
++  · simp only [moveCfg, postCfg, transition, Action.apply_workTapePos]
++    rw [← disp_succ w (by omega)]
++    ring
++
++/-! ### The decision step -/
++
++omit [NeZero w] in
++lemma readCfg_inputSymbol (c' : Cfg k Bool (State k w Γ Q) x) (q : Q) (j : ℕ) (hj : j < w) :
++    (readCfg c' q j hj).inputSymbol = c'.inputSymbol :=
++  rfl
++
++/-- The decision step of a round: it reads the last cell of each block, takes the action `a` of
++`tm`, and writes the last cell of each new block. -/
++lemma step_decide {c : Cfg k Γ Q (x.map ι)} {c' : Cfg k Bool (State k w Γ Q) x} {q : Q}
++    (hR : Represents b ι c c') (n : ℕ) (hn : n + 1 = w) (a : Action k Γ Q)
++    (ha : a = tm.tr q c.inputSymbol c.workTapeSymbols) :
++    (tm.alphabetReduce ι b).step (readCfg c' q n (by omega)) =
++      postCfg b c'
++        (a.state.map fun q' => afterWrite q' ⟨n, by omega⟩ (fun i => (a.workTapes i).1)
++          fun i => (a.workTapes i).2)
++        (moveInputPos c'.inputPos a.inputTape)
++        (c'.output ++ (a.output.bind (Function.partialInv ι)).toList)
++        (fun i => (a.workTapes i).1) n (fun i => c'.workTapePos i + n - 1) := by
++  have hbuf : ∀ i, Function.update
++      (fun r : Fin w => if r.val < n then c'.workTapes i (c'.workTapePos i + r) else none)
++      ⟨n, by omega⟩ (c'.workTapes i (c'.workTapePos i + n)) = b.enc (c.workTapeSymbols i) := by
++    intro i
++    funext r
++    have hblock := hR.workTapes i (c.workTapePos i) r
++    rw [← hR.workTapePos i] at hblock
++    by_cases hr : r = ⟨n, by omega⟩
++    · subst hr
++      simpa [Cfg.workTapeSymbols] using hblock
++    · have hlt : r.val < n := by
++        have := r.isLt
++        have : r.val ≠ n := fun h => hr (Fin.ext h)
++        omega
++      simpa [Function.update_of_ne hr, hlt, Cfg.workTapeSymbols] using hblock
++  have hact :
++      tm.tr q (c'.inputSymbol.map ι) (fun i => b.dec (b.enc (c.workTapeSymbols i))) = a := by
++    simp only [BlockCode.dec_enc, ha, inputSymbol_eq_map hR.inputPos]
++  rw [step_eq _ rfl]
++  have hlast : ¬(n + 1 < w) := by omega
++  simp only [transition, hlast, ↓reduceDIte, readCfg_inputSymbol]
++  rw [show (readCfg c' q n (by omega)).workTapeSymbols =
++      fun i => c'.workTapes i (c'.workTapePos i + n) from rfl]
++  simp only [readCfg, hbuf, hact]
++  refine Cfg.ext rfl rfl (funext fun i => ?_) (funext fun i => ?_) rfl
++  · rw [apply_workTapes]
++    have := applyWrite_writeCell (b := b) (c'.workTapes i) (c'.workTapePos i) (a.workTapes i).1 n
++      (by omega)
++    rw [hn, blockTape_width] at this
++    exact this
++  · simp [postCfg, SignType.cast]
++    omega
++
++lemma runFrom_afterDecision (c' : Cfg k Bool (State k w Γ Q) x) (q' : Q)
++    (wr : Fin k → Option (Option Γ)) (d : Fin k → SignType) (ip : Fin (x.length + 2))
++    (out : List Bool) (n : ℕ) (hn : n < w) :
++    (tm.alphabetReduce ι b).runFrom
++        (postCfg b c' (some (afterWrite q' ⟨n, hn⟩ wr d)) ip out wr n
++          fun i => c'.workTapePos i + n - 1) n =
++      postCfg b c' (some (.move q' 0 d)) ip out wr 0 fun i => c'.workTapePos i - 1 := by
++  cases n with
++  | zero =>
++    change postCfg b c' (some (afterWrite q' ⟨0, hn⟩ wr d)) ip out wr 0
++      (fun i => c'.workTapePos i + ((0 : ℕ) : ℤ) - 1) = _
++    simp [afterWrite]
++  | succ j =>
++    have hw : afterWrite q' ⟨j + 1, hn⟩ wr d = .write q' ⟨j, by omega⟩ wr d := by
++      simp [afterWrite]
++    have hp : (fun i => c'.workTapePos i + ((j + 1 : ℕ) : ℤ) - 1) =
++        fun i => c'.workTapePos i + (j : ℤ) := by
++      funext i
++      push_cast
++      ring
++    rw [hw, hp, runFrom_write]
++
++omit [NeZero w] in
++lemma moveCfg_zero (c' : Cfg k Bool (State k w Γ Q) x) (q' : Q)
++    (wr : Fin k → Option (Option Γ)) (d : Fin k → SignType) (ip : Fin (x.length + 2))
++    (out : List Bool) :
++    moveCfg b c' q' 0 (by omega) wr d ip out =
++      postCfg b c' (some (.move q' 0 d)) ip out wr 0 fun i => c'.workTapePos i - 1 := by
++  simp only [moveCfg]
++  congr 2
++  funext i
++  cases d i <;> simp [disp]
++
++/-! ### A whole round -/
++
++omit [NeZero w] in
++lemma eq_of_mem_block {p p' : ℤ} {r : ℕ} (hr : r < w) (h₁ : w * p ≤ w * p' + r)
++    (h₂ : w * p' + r - w * p < w) : p' = p := by
++  rcases lt_trichotomy p' p with h | h | h
++  · have : w * p' + w ≤ w * p := by nlinarith
++    have : (r : ℤ) < w := by exact_mod_cast hr
++    linarith
++  · exact h
++  · have : w * p + w ≤ w * p' := by nlinarith
++    have : (0 : ℤ) ≤ r := by positivity
++    linarith
++
++omit [NeZero w] in
++/-- Rewriting a whole block of a tape holding blocks. -/
++lemma blockRel_blockTape {T : ℤ → Option Bool} {G : ℤ → Option Γ} (h : BlockRel b T G) (p : ℤ)
++    (wr : Option (Option Γ)) :
++    BlockRel b (blockTape b T (w * p) wr 0) (applyWrite G p wr) := by
++  intro p' r
++  cases wr with
++  | none => exact h p' r
++  | some a =>
++    simp only [blockTape, applyWrite]
++    have hr : (r : ℤ) < w := by exact_mod_cast r.isLt
++    split_ifs with hc
++    · have hz0 : 0 ≤ w * p' + r - w * p := by linarith [hc.1]
++      have hz : (((w * p' + r - w * p).toNat : ℕ) : ℤ) = w * p' + r - w * p :=
++        Int.toNat_of_nonneg hz0
++      have hlt : w * p' + r - w * p < w := by
++        have := hc.2
++        omega
++      obtain rfl := eq_of_mem_block r.isLt (by linarith [hc.1]) hlt
++      simp only [Function.update_self]
++      congr
++      omega
++    · have hp : p' ≠ p := by
++        rintro rfl
++        apply hc
++        refine ⟨by simp, ?_⟩
++        simp
++      rw [Function.update_of_ne hp]
++      exact h p' r
++
++omit [NeZero w] in
++lemma disp_full (hw : 0 < w) (s : SignType) : disp w (w + 1) s - 1 = w * (s : ℤ) := by
++  cases s with
++  | zero => simp [disp, SignType.cast]
++  | neg => simp [disp, SignType.cast]; omega
++  | pos => simp [disp, SignType.cast]
++
++omit [NeZero w] in
++lemma filterMap_toList (ι : Bool ↪ Γ) (o : Option Γ) :
++    o.toList.filterMap (Function.partialInv ι) = (o.bind (Function.partialInv ι)).toList := by
++  cases o with
++  | none => rfl
++  | some a => cases h : Function.partialInv ι a <;> simp [h]
++
++/-- **One round.** From a configuration representing a running configuration `c` of `tm`, the
++simulator reaches in `3 * w` steps a configuration representing the next configuration of `tm`,
++or halts with the corresponding output when `tm` halts. -/
++theorem round {c : Cfg k Γ Q (x.map ι)} {c' : Cfg k Bool (State k w Γ Q) x} {q : Q}
++    (hR : Represents b ι c c') (hq : c.state = some q) :
++    Sim b ι (tm.step c) ((tm.alphabetReduce ι b).runFrom c' (3 * w)) := by
++  obtain ⟨n, hn⟩ : ∃ n, n + 1 = w := ⟨w - 1, by have := NeZero.pos w; omega⟩
++  have hc' : c'.state = some (.read q 0 emptyBuf) := by rw [hR.state, hq]; rfl
++  set a := tm.tr q c.inputSymbol c.workTapeSymbols with ha
++  rw [show 3 * w = n + (1 + (n + (w + 1))) by omega, runFrom_add, ← readCfg_zero c' hc',
++    runFrom_readCfg c' q n (by omega), runFrom_add, runFrom_one, step_decide hR n hn a ha,
++    step_of_state hq, ← ha]
++  have hout : c'.output ++ (a.output.bind (Function.partialInv ι)).toList =
++      (a.apply c).output.filterMap (Function.partialInv ι) := by
++    simp [hR.output, List.filterMap_append, filterMap_toList]
++  cases hs : a.state with
++  | none =>
++    right
++    rw [runFrom_eq_of_halt _ _ (Nat.zero_le _) (by simp [postCfg, runFrom_zero']),
++      runFrom_zero']
++    exact ⟨by simp [hs], by simp [postCfg], by simpa [postCfg] using hout⟩
++  | some q' =>
++    left
++    simp only [Option.map_some]
++    rw [runFrom_add, runFrom_afterDecision, ← moveCfg_zero, runFrom_add,
++      runFrom_moveCfg _ _ _ _ _ _ w (by omega), runFrom_one, step_moveCfg_last]
++    refine ⟨by simp [postCfg, hs], ?_, fun i => ?_, fun i => ?_, by simpa [postCfg] using hout⟩
++    · have h₁ := val_moveInputPos_eq c'.inputPos a.inputTape
++      have h₂ := val_moveInputPos_eq c.inputPos a.inputTape
++      simp only [List.length_map] at h₂
++      simp only [postCfg, Action.apply_inputPos]
++      have := hR.inputPos
++      omega
++    · simp only [postCfg]
++      rw [apply_workTapes, hR.workTapePos i]
++      exact blockRel_blockTape (hR.workTapes i) _ _
++    · simp only [postCfg, Action.apply_workTapePos, hR.workTapePos i]
++      have := disp_full (NeZero.pos w) (a.workTapes i).2
++      linarith
++
++/-! ### Whole runs -/
++
++/-- **The simulation.** After `t` steps of `tm` and `3 * w * t` steps of the simulator, the
++configurations still correspond. -/
++theorem sim_runFrom {c : Cfg k Γ Q (x.map ι)} {c' : Cfg k Bool (State k w Γ Q) x}
++    (h : Sim b ι c c') (t : ℕ) :
++    Sim b ι (tm.runFrom c t) ((tm.alphabetReduce ι b).runFrom c' (3 * w * t)) := by
++  induction t with
++  | zero => exact h
++  | succ t ih =>
++    rw [runFrom_succ, show 3 * w * (t + 1) = 3 * w * t + 3 * w by ring, runFrom_add]
++    rcases ih with hR | ⟨hs, hs', hout⟩
++    · cases hq : (tm.runFrom c t).state with
++      | some q => exact round hR hq
++      | none =>
++        have hs' : ((tm.alphabetReduce ι b).runFrom c' (3 * w * t)).state = none := by
++          rw [hR.state, hq]
++          rfl
++        right
++        rw [step_of_halt hq, runFrom_eq_of_halt _ ((tm.alphabetReduce ι b).runFrom c' (3 * w * t))
++          (Nat.zero_le _) hs']
++        exact ⟨hq, hs', hR.output⟩
++    · right
++      rw [step_of_halt hs, runFrom_eq_of_halt _ ((tm.alphabetReduce ι b).runFrom c' (3 * w * t))
++        (Nat.zero_le _) hs']
++      exact ⟨hs, hs', hout⟩
++
++end Turing.MultiTapeTM.AlphabetReduction
+diff --git a/CslibFrontierResults/Entries/AlphabetReduction.lean b/CslibFrontierResults/Entries/AlphabetReduction.lean
+new file mode 100644
+index 00000000000..7b7ff697e13
+--- /dev/null
++++ b/CslibFrontierResults/Entries/AlphabetReduction.lean
+@@ -0,0 +1,45 @@
++/-
++Copyright (c) 2026 András Z. Salamon. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: András Z. Salamon
++-/
++
++module
++-- upstream: local-only (result registry collection)
++import CslibFrontierResults.Registry
++import CslibFrontier.Computability.Machines.Turing.MultiTape.AlphabetReduction
++
++/-! # Collected results: alphabet reduction for multitape Turing machines -/
++
++register_result "multitape-alphabet-reduction" where
++  title := "Alphabet reduction: a k-tape machine over Γ is simulated by a binary k-tape machine \
++    in 3⌈log₂ |Γ|⌉ times the time"
++  topic := "time complexity"
++  sources := [
++    { paper := Reischuk1999, theorem := "Theorem 1.4.10 (Alphabet-Reduktion)",
++      locator := "p. 54" },
++    { paper := AroraBarak07, theorem := "Claim 1.8",
++      locator := "Web draft 2007-01-08, Section 1.2.2, printed p. 19 (p1.9); PDF p. 35" }
++  ]
++  theorems := [Turing.MultiTapeTM.ComputableInTimeAndSpace.of_finite_alphabet]
++  corollaries := [Turing.MultiTapeTM.alphabetReduce_runFrom,
++    Turing.MultiTapeTM.ComputesInTimeAndSpace.alphabetReduce]
++  review := .recorded
++  scope := "Deterministic machine tm : Turing.MultiTapeTM k Γ Q (read-only input tape, k two-way \
++    work tapes, write-only output tape) with finite Γ and Q, computing f on inputs and outputs \
++    given by binary encodings and embedded in Γ by ι : Bool ↪ Γ, within time t a. The simulator \
++    has k work tapes over Bool, reads the input unencoded, and computes f within \
++    3 * Nat.clog 2 (card Γ) * t a steps and k * (3 * Nat.clog 2 (card Γ) * t a + 1) work \
++    cells. Reischuk states (in translation) that every language in DTimeSpace_k(T, S) can be \
++    accepted by an O(T)-time-bounded and O(S)-space-bounded k-tape DTM that uses only a \
++    two-element alphabet, such as {β, 1}, in its storage; his proof calls β the blank symbol. \
++    His k-tape machines are introduced on p. 26 with k tapes and no separate input tape; that \
++    the theorem uses this model was not checked. Here the input tape is separate from the k \
++    work tapes. \
++    Here the constant is explicit, the space bound is derived from the time bound, and the work \
++    tapes are over Bool, with a blank besides, as everywhere in this library. Arora and Barak \
++    state f : {0,1}* → {0,1} with T time-constructible and the bound 4⌈log |Γ|⌉T over \
++    {0,1,□,▷}; native tapes are infinite in both directions, so no start \
++    symbol is needed, and neither the Boolean range nor constructibility is assumed. The \
++    block code is that of the Archive of Formal Proofs entry SalamonWehar2026, which also \
++    covers nondeterministic machines."
+diff --git a/references.bib b/references.bib
+index 223dfc26478..5ee107386f7 100644
+--- a/references.bib
++++ b/references.bib
+@@ -29895,6 +29895,16 @@ @article{ReinhardtAllender2000
+   url     = {https://www.cs.rutgers.edu/~allender/papers/nlul.pdf}
+ }
+ 
++@book{Reischuk1999,
++  author    = {Reischuk, K. R{\"u}diger},
++  title     = {Komplexit{\"a}tstheorie, {B}and {I}: {G}rundlagen},
++  publisher = {B. G. Teubner},
++  address   = {Stuttgart},
++  year      = {1999},
++  isbn      = {978-3-519-12275-3},
++  doi       = {10.1007/978-3-322-80139-5}
++}
++
+ @misc{ReisRothvoss2023,
+   author        = {Reis, Victor and Rothvoss, Thomas},
+   title         = {The Subspace Flatness Conjecture and Faster Integer Programming},
+@@ -30783,6 +30793,16 @@ @article{SaksZhou1999
+   doi       = {10.1006/jcss.1998.1616}
+ }
+ 
++@article{SalamonWehar2026,
++  author    = {Salamon, Andr{\'a}s Z. and Wehar, Michael},
++  title     = {Multitape Alphabet Reduction},
++  journal   = {Archive of Formal Proofs},
++  month     = {July},
++  year      = {2026},
++  issn      = {2150-914x},
++  url       = {https://isa-afp.org/entries/Multitape_Alphabet_Reduction.html}
++}
++
+ @article{SalomaaYu1986,
+   author    = {Salomaa, Arto and Yu, Sheng},
+   title     = {On a Public-Key Cryptosystem Based on Iterated Morphisms and Substitutions},
+diff --git a/results/arora-barak-2007-exercises.md b/results/arora-barak-2007-exercises.md
+index 860959bf424..91804fa512c 100644
+--- a/results/arora-barak-2007-exercises.md
++++ b/results/arora-barak-2007-exercises.md
+@@ -93,7 +93,7 @@ Model conventions are the audit's Chapter 1 ones: native finite-state multitape
+ 
+ | Exercise | Printed / PDF page | Class | Endpoint and disposition |
+ |---|---|---|---|
+-| 1 §5 | 32 / 48 | **T** | Write out Claim 1.8 (alphabet reduction): every $k$-tape TM over alphabet $\Gamma$ computing $f$ in time $T$ is simulated by a $k$-tape TM over $\{0,1,\square,\triangleright\}$ in time $4\lceil\log\lvert\Gamma\rvert\rceil T(n)$. Same endpoint as the audit row 1.8 (**Endpoint not located**). |
++| 1 §5 | 32 / 48 | **T** | Write out Claim 1.8 (alphabet reduction): every $k$-tape TM over alphabet $\Gamma$ computing $f$ in time $T$ is simulated by a $k$-tape TM over $\{0,1,\square,\triangleright\}$ in time $4\lceil\log\lvert\Gamma\rvert\rceil T(n)$. Same endpoint as the audit row 1.8, covered by `Turing.MultiTapeTM.ComputableInTimeAndSpace.of_finite_alphabet`. |
+ | 1 §6 | 32 / 48 | **T** | Complete Claim 1.9: every $k$-tape TM computing $f$ in time $T$ is simulated by a TM with one work tape (plus input and output tapes) in time $5kT(n)^2$. Same as audit row 1.9 (**Endpoint not located**). |
+ | 1 §7 | 32 / 48 | **T** | Complete Claim 1.11: a TM with bidirectional tapes computing $f$ in time $T$ is simulated in time $4T(n)$ by a TM with one-way-infinite tapes. Same as audit row 1.11 (**Endpoint not located**). It needs a one-way tape model, which the native library lacks. |
+ | 1 §8 | 33 / 49 | **T** | Oblivious simulation: let $T$ be time-constructible and $L\in DTIME(T)$. Then some TM $M$ decides $L$ in time $O(T(n)^2)$ and is *oblivious*: for all $x$ and $i$, the position of each head at step $i$ depends only on $\lvert x\rvert$ and $i$. Further, $M$ can be taken with only an input tape and one work/output tape. The text relies on it: the Cook–Levin proof (Lemma 2.12) uses a two-tape oblivious machine, citing “Remark 1.10 and Exercise 8 of Chapter 1” (printed 46 / PDF 62). Not located. No obliviousness predicate exists for native machines. Native corrected form: one work tape plus the write-only output tape, with the output-head position also oblivious. |
+diff --git a/results/arora-barak-2007.md b/results/arora-barak-2007.md
+index 35c9e24df61..17054289eab 100644
+--- a/results/arora-barak-2007.md
++++ b/results/arora-barak-2007.md
+@@ -121,7 +121,7 @@ records the analysis.
+ 
+ | Item | Kind | Page | Disposition & Lean Mapping |
+ |---|---|---|---|
+-| 1.8, alphabet reduction | Lemma | 19 / 35 | **Endpoint not located.** The machine and encoding APIs permit finite alphabets, but no inspected compiler establishes the draft's same-tape-count simulation over $\{0,1,\square,\triangleright\}$ within $4\lceil\log |\Gamma|\rceil T$ steps. Starting complexity classes with binary machines does not prove alphabet invariance. |
++| 1.8, alphabet reduction | Lemma | 19 / 35 | **Covered in the native model.** `Turing.MultiTapeTM.ComputableInTimeAndSpace.of_finite_alphabet` in [AlphabetReduction.lean](../CslibFrontier/Computability/Machines/Turing/MultiTape/AlphabetReduction.lean): a function computed within time $T$ by a machine with finitely many states over a finite $\Gamma \supseteq \{0,1\}$ is computed by a binary machine with the same number of work tapes within $3\lceil\log_2 |\Gamma|\rceil T$ steps, inside the draft's $4\lceil\log |\Gamma|\rceil T$. Native tapes are bidirectional, so the simulator's alphabet is $\{0,1,\square\}$ without $\triangleright$. The step-exact simulation is `Turing.MultiTapeTM.alphabetReduce_runFrom`. |
+ | 1.9, single work tape | Lemma | 20 / 36 | **Endpoint not located.** No inspected multitape/single-tape bridge certifies one work tape plus separate input/output and the bound $5kT^2$. Single-tape crossing-sequence results concern a different input/output model. [#800](https://github.com/cslib-community/cslib-frontier/issues/800) owns universal-simulation improvements; [#798](https://github.com/cslib-community/cslib-frontier/issues/798) is a Kolmogorov consumer, not this endpoint. |
+ | 1.11, folding bidirectional tapes | Lemma | 21 / 37 | **Endpoint not located.** Native tapes are already bidirectional. No conversion to the draft's one-way model with time $4T$ was located in the machine, tape or encoding modules. |
+ | 1.13, efficient universal TM | Theorem | 24 / 40 | **Partial.** `Turing.MultiTapeTM.Universal.computableInO_universal_nlogn` in [WindowedComplexity.lean](../CslibFrontier/Computability/Machines/Turing/MultiTape/Universal/WindowedComplexity.lean) certifies a clocked interpreter, with time and space $O(N+(D+M+2)^6(t+1)(\log_2(t+1)+1))$: $N$ is the encoded triple length, $D$ the description length and $M$ the largest input symbol. For fixed binary machines this gives the intended clocked near-linear simulation. The [fixed unclocked interpreter](../CslibFrontier/Computability/Machines/Turing/MultiTape/Universal/UnclockedSpace.lean) has a visited-space bound. The [source-specific two-tape simulator](../CslibFrontier/Computability/Machines/Turing/MultiTape/HennieStearns/Correct.lean) realizes prefixes within both time and space bounds. A near-linear time bound for the fixed unclocked machine remains open under [#800](https://github.com/cslib-community/cslib-frontier/issues/800). The additional library space upper bound counts visited cells; it is not a conversion to the draft's ever-nonblank measure. |

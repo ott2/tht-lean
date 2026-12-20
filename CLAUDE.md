@@ -1,0 +1,46 @@
+# ndtht-lean — Project Instructions
+
+Notes, plans and PR drafts for the Lean port of the results of the Isabelle project ndtht to
+[cslib-frontier](https://github.com/cslib-community/cslib-frontier). This repo holds no Lean code:
+each piece of work (a "foundation") is a branch in its own worktree of the frontier clone, pushed to
+Andras's fork and submitted to frontier as a PR.
+
+## The results being ported
+
+1. **Alphabet reduction / enlargement** (AR/AE). The Isabelle originals are the AFP entries
+   Multitape Alphabet Reduction / Enlargement.
+2. **Nondeterministic tape reduction** (Book–Greibach–Wegbreit).
+3. **Nondeterministic time hierarchy** (sharp, Seiferas–Fischer–Meyer / Žák form).
+4. **Deterministic time hierarchy** via Hennie–Stearns two-tape simulation.
+
+The Isabelle sources and design memos are read-only references in `../ndtht` (`t/`,
+`ar-design.md`, `nth-design.md`, `ht.md`, …). **Never write to the ndtht repo from here**: the Lean
+port is a clean break from it.
+
+## Where things are
+
+- `../cslib-frontier`: frontier clone. `origin` is upstream (fetch only), `fork` is
+  `ott2/cslib-frontier` (push feature branches there). The main checkout is a different project;
+  don't touch it or other worktrees.
+- `../cslib-frontier/.worktrees/<foundation>`: one worktree per foundation.
+- `tasks.md`: the todo list (forward-facing). `history/`: dated narrative entries.
+  `drafts/`: PR descriptions for Andras to post; `prs/`: filed PRs (description as posted and
+  diff as filed). `bin/`: scripts (e.g. `bin/axioms.sh <worktree> checks/<file>.lean`, the axiom
+  audit); `checks/`: Lean check files. `scratch/`: throwaway files (ignored).
+  `papers/` links to main bibliography (sources; the Arora and Barak 2007 web draft is `arorabarak-book.pdf`).
+- `prompt.md` (untracked): the forward-looking resume for the next session.
+
+## Frontier rules (read AGENTS.md and policy/*.md in the worktree)
+
+- `scripts/build.sh <Module> --wfail --iofail` (all warnings fatal); `lake exe mk_all` after adding
+  files; `python3 -B scripts/lint_style.py`; files ≤ 2000 lines.
+- Faithful headlines: a theorem presented as a cited result gets a `register_result` entry and
+  states its deviations; locators only when checked against a copy.
+- PR titles `type(scope): description`; AI assistance disclosed in the PR description.
+- Before a PR is opened, merge `origin/main` freely (never rebase); once open, only for conflicts
+  or CI fixes.
+
+## Standing rules
+
+In `.claude/memory/` (start with `MEMORY.md`): shell and commit discipline, never rewrite history,
+commit proactively, push and post only on Andras's request, frugal builds.
