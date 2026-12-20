@@ -4,8 +4,8 @@
 
 **Left:**
 - The review at `144d3f599a` (`prs/19067-review-1.md`) is answered by `3f058b76f6` (pushed) and
-  the reply `prs/19067-reply-1-2026-12-20.md`. Andras posts `drafts/19067-review-request.md`
-  (fresh review, policy/review.md); then record it in `prs/`.
+  the reply `prs/19067-reply-1-2026-12-20.md`; a fresh review is requested
+  (`prs/19067-review-request-2026-12-20.md`). Wait for the coordinators to assign a reviewer.
 - Watch #19067 for further review and CI; fix on branch `alphabet-reduction`
   (`../cslib-frontier/.worktrees/alphabet-reduction`), push only on Andras's request.
 - The registry entry `multitape-alphabet-reduction` is `review := .recorded`; the independent
