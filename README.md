@@ -35,7 +35,9 @@ submitted there as a pull request:
 - `prs/`: filed pull requests, with the description as posted and the diff as filed.
 - `posts/`: comments posted on frontier issues, as posted.
 - `drafts/`: pull request descriptions and comments not yet posted.
-- `bin/`, `checks/`: scripts, such as the axiom audit `bin/axioms.sh`.
+- `bin/`, `checks/`: scripts, such as the axiom audit `bin/axioms.sh` and the local PR checks
+  `bin/pr-checks.sh`.
+- `pr-checklist.md`: what a cslib-frontier PR must pass, and what its reviewers look for.
 - `CLAUDE.md`, `.claude/memory/`: instructions and working rules for Claude Code.
 
 ## Authorship

@@ -20,6 +20,12 @@ paragraph + the Claude Code footer); never `gh pr create`.
 **Why:** frontier's main moves many times a day (fleet of agents), so stale branches conflict or
 break at merge; Andras wants to read every public text before it is posted.
 
+Before every push or PR draft, run `bin/pr-checks.sh <worktree> <merge-base> <Module>...`
+and `bin/axioms.sh`, and go through `pr-checklist.md` (tracked, repo root): it records what
+CI gates, what it only advises, and what reviewers demand. The first review of #19067
+(2026-12-20) requested changes we could have caught: a cited theorem must prove every bound
+the source states, helpers private by default, no restated library lemmas.
+
 **How to apply:** see [[project-lean-port]]. The rule in frontier's AGENTS.md "merge main into a
 PR only for conflicts, CI fixes or landed lower layers" applies to *open* PRs; before a PR is
 opened, merge freely.

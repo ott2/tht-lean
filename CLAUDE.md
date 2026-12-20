@@ -26,7 +26,7 @@ port is a clean break from it.
 - `../cslib-frontier/.worktrees/<foundation>`: one worktree per foundation.
 - `tasks.md`: the todo list (forward-facing). `history/`: dated narrative entries.
   `drafts/`: PR descriptions and comments for Andras to post; `prs/`: filed PRs (description as
-  posted and diff as filed); `posts/`: posted issue comments, as posted. `bin/`: scripts (e.g. `bin/axioms.sh <worktree> checks/<file>.lean`, the axiom
+  posted and diff as filed); `posts/`: posted issue comments, as posted. `pr-checklist.md`: what a frontier PR must pass (run `bin/pr-checks.sh` before every push). `bin/`: scripts (e.g. `bin/axioms.sh <worktree> checks/<file>.lean`, the axiom
   audit); `checks/`: Lean check files. `scratch/`: throwaway files (ignored).
   `papers/` links to main bibliography (sources; the Arora and Barak 2007 web draft is `arorabarak-book.pdf`).
 - `prompt.md` (untracked): the forward-looking resume for the next session.
