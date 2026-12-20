@@ -28,8 +28,10 @@ port is a clean break from it.
   `drafts/`: PR descriptions and comments for Andras to post; `prs/`: filed PRs (description as
   posted and diff as filed); `posts/`: posted issue comments, as posted. `pr-checklist.md`: what a frontier PR must pass (full `bin/pr-checks.sh` before a PR or a review answer; otherwise build what changed). `bin/`: scripts (e.g. `bin/axioms.sh <worktree> checks/<file>.lean`, the axiom
   audit); `checks/`: Lean check files. `scratch/`: throwaway files (ignored).
-  `sources/<BibKey>.md`: verbatim
-  source passages (transcribed by Andras) behind cited headlines. `papers/` links to main bibliography (sources; the Arora and Barak 2007 web draft is `arorabarak-book.pdf`).
+  `sources/<BibKey>.md`: verbatim source passages (transcribed by Andras) behind cited
+  headlines. `refs.bib` (ignored symlink) is the central bibliography, canonical for entries and
+  their `annote`s. `papers/` links to its papers directory (the Arora and Barak 2007 web draft is
+  `arorabarak-book.pdf`); `papers/references.bib` there is a stale stray, not the database.
 - `prompt.md` (untracked): the forward-looking resume for the next session.
 
 ## Frontier rules (read AGENTS.md and policy/*.md in the worktree)

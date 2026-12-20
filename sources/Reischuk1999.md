@@ -6,7 +6,8 @@ in the transcriptions. Obvious typing slips are corrected, and listed at the end
 
 ## p. 54, Theorem 1.4.10 (Alphabet-Reduktion)
 
-As quoted in the #19067 PR description (`prs/19067-alphabet-reduction.md`):
+As in the `annote` of the canonical entry `Reischuk1999:Grundlagen` in `refs.bib` (frontier's
+key is `Reischuk1999`):
 
 > Jede Sprache in $DTimeSpace_k(T,S)$ kann von einer $O(T)$-zeitbeschränkten und
 > $O(S)$-platzbeschränkten $k$-Band DTM akzeptiert werden, die in ihrem Speicher nur ein

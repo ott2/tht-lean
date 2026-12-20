@@ -21,3 +21,4 @@ The Lean port of Andras's ndtht results to cslib-frontier. Notes live here; Lean
 ## Records
 - [feedback-tasks-todos-only](feedback_tasks_todos_only.md) — `tasks.md` is forward-facing: action + **Left:** steps; remove done items
 - [feedback-prompt-forward-looking](feedback_prompt_forward_looking.md) — `prompt.md` is an untracked forward-looking resume; narrative goes in `history/`
+- [feedback-store-source-text](feedback_store_source_text.md) — transcribed source passages go verbatim into sources/<BibKey>.md at once
