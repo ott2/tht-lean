@@ -21,8 +21,10 @@ port is a clean break from it.
 ## Where things are
 
 - `../cslib-frontier`: frontier clone. `origin` is upstream (fetch only), `fork` is
-  `ott2/cslib-frontier` (push feature branches there). The main checkout is a different project;
-  don't touch it or other worktrees.
+  `ott2/cslib-frontier` (push feature branches there). Keep the main checkout on `main`,
+  fast-forwarded to `origin/main` often (`git merge --ff-only`, only when clean); don't work in
+  it, and don't touch other projects' worktrees. Keep our branches on `fork` up to date with the
+  local ones (fast-forward pushes only).
 - `../cslib-frontier/.worktrees/<foundation>`: one worktree per foundation.
 - `tasks.md`: the todo list (forward-facing). `history/`: dated narrative entries.
   `drafts/`: PR descriptions and comments for Andras to post; `prs/`: filed PRs (description as

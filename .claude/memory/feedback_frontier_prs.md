@@ -17,6 +17,16 @@ for him (frontier's `.github/pull_request_template.md` sections, as in frontier 
 of new files, Manual impact, Validation stating the main merge it was run at, AI assistance
 paragraph + the Claude Code footer); never `gh pr create`.
 
+Once a PR is open, frontier's policy (`policy/review.md`, "Restacks") allows merging main only
+for a conflict, a CI fix from main, or a landed lower stack; check with
+`git merge-tree --write-tree HEAD origin/main` first and say which applies (2026-12-20: #19067
+was 434 behind and conflicted on the deleted `CslibFrontier.lean`, so the merge was warranted).
+
+Keep our branches on `fork` up to date with the local ones (fast-forward pushes, never force),
+and keep the clone's main checkout on `main`, fast-forwarded to `origin/main` often when clean
+(Andras, 2026-12-20: lbcc has moved its work to a worktree; "please also keep our remote branch
+up to date"). Posting comments and opening PRs stay with Andras.
+
 **Why:** frontier's main moves many times a day (fleet of agents), so stale branches conflict or
 break at merge; Andras wants to read every public text before it is posted.
 
