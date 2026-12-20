@@ -39,4 +39,8 @@ The same construction over `MultiTapeNTM`; only the decision step chooses.
 **Left:**
 - Does the Isabelle unary exact-run `time_constructible` imply frontier's `TimeConstructible`
   (t(n) in binary within O(t))? Answer before stating any NTH result.
-- Coordinate with frontier issue #4213 (sharp NTH, claimed by AI workers) when Andras says.
+- Settle #4213 before any NTH work: Andras posts `drafts/issue-4213-question.md`; then move it to
+  a record and decide from the answer what we build (the sharp theorem, or NTR / nondeterministic
+  AR / machine-level speedup as its pieces).
+- Frontier's route needs no class-level speedup: `exists_verifier_of_mem_NTIME` gives a linear-time
+  verifier, and the diagonal pads certificates to absorb its constant.
