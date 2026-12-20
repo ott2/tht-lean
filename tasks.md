@@ -3,9 +3,21 @@
 ## [ar-pr-review] Respond to review on frontier PR #19067 (alphabet reduction)
 
 **Left:**
-- The review at `144d3f599a` (`prs/19067-review-1.md`) is answered by `3f058b76f6` (pushed) and
-  the reply `prs/19067-reply-1-2026-12-20.md`; a fresh review is requested
-  (`prs/19067-review-request-2026-12-20.md`). Wait for the coordinators to assign a reviewer.
+- Second review (edemaine, CHANGES_REQUESTED at `3f058b76f6`, plus a PARTIAL source check):
+  `prs/19067-review-2.md`. To answer:
+  1. Reischuk alphabet: either keep Reischuk as historical credit only (registry, module,
+     theorem) or build a simulator whose work cells use two values `{□, 1}` (Andras to decide).
+     Arora–Barak Claim 1.8: scope the registry/coverage to a native-model milestone unless the
+     start-marker/one-sided-tape/I/O correspondence is checked.
+  2. Document the halting round vs a continuing `3 * w` round (width one: write phase skipped),
+     and that `alphabetReduce_runFrom` drops output outside `range ι`; add a checked width-one
+     witness (leftward move across the origin, then a halt emitting output); bring the PR body in
+     line with the space bound and coverage totals.
+  3. Reuse: `ComputesInTimeAndSpace.runFrom_of_le` at `le_rfl`; `filterMap_toList` via
+     `Option.toList_bind` and `List.filterMap_eq_flatMap_toList`; a shared mapped-input lookup
+     law via `inputAt`/`Cfg.inputSymbol_eq_inputAt` (also serves `inputSymbol_hcfg`) and
+     `val_moveInputPos_eq_moveInputPosNat`; `blockTape` via the interval write of
+     `CopyBlock.writeBlock`; make `State.toSum` and `State.toSum_injective` private.
 - Watch #19067 for further review and CI; fix on branch `alphabet-reduction`
   (`../cslib-frontier/.worktrees/alphabet-reduction`), push only on Andras's request.
 - The registry entry `multitape-alphabet-reduction` is `review := .recorded`; the independent
