@@ -1,0 +1,82 @@
+# Reischuk1999: *Komplexitätstheorie, Band I: Grundlagen* (Teubner, 1999)
+
+Passages transcribed by Andras from the print edition, for checking frontier citations (#19067,
+alphabet reduction; also the weak/strong time notions for `[weak-strong]`). Elisions (`...`) are
+in the transcriptions. Obvious typing slips are corrected, and listed at the end.
+
+## p. 54, Theorem 1.4.10 (Alphabet-Reduktion)
+
+As quoted in the #19067 PR description (`prs/19067-alphabet-reduction.md`):
+
+> Jede Sprache in $DTimeSpace_k(T,S)$ kann von einer $O(T)$-zeitbeschränkten und
+> $O(S)$-platzbeschränkten $k$-Band DTM akzeptiert werden, die in ihrem Speicher nur ein
+> zwei-elementiges Alphabet wie etwa $\{\beta,1\}$ verwendet.
+
+**Beweis** (the whole proof):
+
+> Ähnlich wie bei der Simulation durch die universelle TM läßt sich das Alphabet $\Sigma$ einer
+> $k$-Band TM $M$ für eine Sprache $L$ in $DTimeSpace_k(T,S)$ durch binäre Strings fester Länge
+> $\log |\Sigma|$ kodieren. Bei dieser Darstellung verwenden wir anstelle der 0 das Blanksymbol
+> $\beta$. Die Zeit- und Platzkomplexitäten wachsen dabei nur um einen konstanten Faktor, der von
+> der Größe des Bandalphabetes von $M$ abhängt.
+
+## p. 49, the classes $DTimeSpace_G$
+
+> $\Sigma = \Sigma_E$ sei ein festes endliches Alphabet, $G$ ein Speicher. $\mathcal{M}_G$
+> bezeichne die Menge aller TM-Akzeptoren mit Speicher $G$.
+
+> $DTimeSpace_G(T,S) = \{L\subseteq \Sigma^{*} \mid \exists$ $T$-zeit- und $S$-platzbeschränkte
+> DTM $M \in \mathcal{M}_G$ mit $L(M) = L\}$
+
+## p. 46, Definition 1.4.2 (time and space measures)
+
+Time:
+
+> Das Zeitkomplexitätsmaß mißt die Anzahl der Rechenschritte einer Maschine. Für eine DTM $M$
+> mit Eingabe $X$ ist dies die Länge der Berechnung $C_M(X)$ von $M$, hierfür verwenden wir die
+> Notation $time_M(X)$. ... Für eine NTM definieren wir $time_M(X)$ als die maximale Länge der
+> Berechnungen von $M$ auf $X$ bzw. $space_M(X)$ als die maximale Anzahl der verwandten
+> Speicherzellen. Die Zeitkomplexität und Platzkomplexität von $M$ sind gegeben durch die
+> Funktionen $T_M \colon n \mapsto \{time_M(X) \mid X \in \Sigma_E^n\}$ ... $M$ heißt
+> $T$-zeitbeschränkt, falls $T_M \le T$, d.h. für alle $X \in \Sigma_E^{*}$ gilt:
+> $time_M(X) \le T(|X|)$. ... Ein Akzeptor $M$ heißt schwach $T$-zeitbeschränkt, falls es für
+> alle $X \in \Sigma_E^{*} \cap L(M)$ eine akzeptierende Berechnung der Länge höchstens $T(|X|)$
+> gibt. Analog sei schwach platzbeschränkt definiert. Ist $\mathcal{C}$ ein Komplexitätsmaß und
+> $\mathcal{T}$ eine Menge von Funktionen, so heiße $M$ $\mathcal{T}$-beschränkt bezüglich des
+> Maßes $\mathcal{C}$, falls ein $T \in \mathcal{T}$ existiert, so daß $M$ $T$-beschränkt ist
+> bezüglich $\mathcal{C}$.
+
+Space:
+
+> Das Platzkomplexitätsmaß $space_M(X)$ zählt die Anzahl der Zellen im Speicher $G$ von $M$, in
+> denen die Maschine während der Berechnung auf $X$ Information abspeichert (vergleiche
+> Definition 1.1.2). ... $S_M : n \mapsto \max \{space_M(X) \mid X \in \Sigma_E^n\}$. ... Eine
+> Maschine ist $S$-platzbeschränkt, falls $S_M \le S$ gilt.
+
+## Definition 1.1.2 (page not recorded), and the convention just after it
+
+> ... Die Menge der Speicherzellen, in denen $M$ Information speichert, besteht aus genau den
+> Zellen, die während einer Berechnung von einem Kopf betreten werden.
+
+> Aus technischen Gründen sei folgende Vereinbarung getroffen: Wird eine Zelle betreten, aber
+> nie wieder verlassen und wird deren Anfangsbeschriftung mit dem Blanksymbol nicht verändert,
+> so wird eine derartige Zelle nicht mit berücksichtigt. Dadurch sind auch Berechnungen möglich,
+> in denen eine TM ihren Speicher überhaupt nicht benutzt.
+
+## p. 26, Beispiel 1.2.12 (2-Kopf TM)
+
+> $M_1, M_2$ seien Akzeptoren mit $k$ Bändern (ohne separates Eingabeband). Dann kann man eine
+> $k$-Band TM $M$ mit 2 Köpfen auf jedem Band konstruieren, die durch parallele Ausführung beider
+> Programme die Sprachen $L(M_1)\cap L(M_2)$ bzw. $L(M_1)\cup L(M_2)$ akzeptiert und dabei nicht
+> mehr Schritte benötigt als die „langsamere" der beiden Maschinen. Jedes Band wird in zwei Spuren
+> unterteilt, die beiden Köpfe eines Bandes arbeiten unabhängig voneinander auf jeweils einer
+> dieser Spuren. Der Speicher der Maschine $M_i$ wird auf der Spur $i$ dargestellt.
+
+## Corrected typing slips
+
+`enliches` → `endliches`; `TM_Akzeptoren` → `TM-Akzeptoren`; `verwended` → `verwenden`;
+`maschine` → `Maschine`; `nich` → `nicht` (twice); `$M$ wird auf der Spur $i$` → `$M_i$ …`
+(the two machines' storage on the two tracks); `T-beschränkt bezüglich` (with a set
+$\mathcal{T}$) → `$\mathcal{T}$-beschränkt`. The last two are readings, not certain; check
+against the print. Left as typed: $T_M \colon n \mapsto \{time_M(X) \mid \dots\}$ has no
+$\max$, unlike $S_M$; presumably $\max$ in the print.

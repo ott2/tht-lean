@@ -22,42 +22,24 @@
   (`../cslib-frontier/.worktrees/alphabet-reduction`), push only on Andras's request.
 - The registry entry `multitape-alphabet-reduction` is `review := .recorded`; the independent
   source check is requested on the PR.
-- Reischuk, as transcribed by Andras (2026-12-20):
-  - Proof of 1.4.10: binary strings of fixed length `log |Σ|`, "anstelle der 0 das Blanksymbol
-    β". So storage really is `{β, 1}` and the code is over `Σ` with the blank included. Plan:
-    a `BlockCode` with blank = all-zero, 0 written as `□`, width `⌈log₂ (|Γ| + 1)⌉`, plus "never
+- Reischuk's statement, proof and definitions, verbatim: `sources/Reischuk1999.md`. Findings:
+  - Storage really is `{β, 1}` (proof: "anstelle der 0 das Blanksymbol β"). Plan: a
+    `BlockCode` with blank = all-zero, 0 written as `□`, width `⌈log₂ (|Γ| + 1)⌉`, plus "never
     writes `some false`"; the generic simulator is unchanged.
-  - p. 49: `DTimeSpace_G(T,S) = {L ⊆ Σ* | ∃ T-time- and S-space-bounded DTM M ∈ 𝓜_G with
-    L(M) = L}`. Languages over a general `Σ`; frontier ties input and work alphabets, so a
-    `Bool` machine reads binary input: state this as a deviation.
-  - Just before (p. 49): "`Σ = Σ_E` sei ein festes endliches Alphabet, `G` ein Speicher. `𝓜_G`
-    bezeichne die Menge aller TM-Akzeptoren mit Speicher `G`." So the input alphabet is separate
-    from the storage `G`; `k`-Band storage is `k` tapes besides the input, matching our `k` work
-    tapes. The two-value claim is about storage only; `Σ_E` is arbitrary.
-  - p. 26 is Beispiel 1.2.12 (2-head TM), whose hypothesis is "Akzeptoren mit k Bändern (ohne
-    separates Eingabeband)": a property of that example, not the general model; the parenthesis
-    implies the default has a separate input tape. Remove the PR's p. 26 caveat (module
-    docstring line 33, registry scope, PR body): the input-tape question is settled.
-- Faithful option: generalize the simulator's alphabet from `Bool` to any `Δ` with an input
-  embedding and one storage symbol (`BlockCode` into `Option Δ`), storage `{□, s}` as a run
-  invariant, so `Σ_E` needn't be binary. Otherwise state binary `Σ_E` as a deviation.
-  (Andras to decide.)
-  - p. 46: `space_M(X)` counts the storage cells "in denen die Maschine während der Berechnung
-    auf X Information abspeichert (vergleiche Definition 1.1.2)"; `S_M(n) = max over X ∈ Σ_E^n`;
-    `S`-bounded iff `S_M ≤ S`. Storage only (input excluded), worst case per length (ours is
-    per input, more general). Definition 1.1.2: the cells where `M` stores information are
-    "genau den Zellen, die während einer Berechnung von einem Kopf betreten werden", i.e.
-    visited cells, as `RunPath.space`. Then a convention: a cell entered but never left, whose
-    initial blank is not changed, is not counted, so a machine can use no storage at all. Such a
-    cell is the final head cell, so at most one per tape: his ≤ CSLib's ≤ his + `k`. In his
-    measure our bound reads `(2w + 1)(S + k)`, i.e. `O(S)` for `S ≥ 1`. At `S = 0` the block
-    simulation (his sketch too) still sweeps each block, so `O(S)` there needs `O(max S 1)`:
-    a remark in the scope text, not a Lean change.
-  - p. 46 (Def. 1.4.2): `time_M(X)` is the length of the computation; `T`-zeitbeschränkt means
-    `time_M(X) ≤ T(|X|)` for all `X` (strong; for an NTM, the maximum over computations). This
-    matches `ComputesInTimeAndSpace`. "Schwach `T`-zeitbeschränkt" is defined separately.
-- Still to transcribe: the time definition (all inputs, or accepted only?), `L(M)`, the
-  TM-Akzeptor model (input head, storage tape geometry), the exact statement of 1.4.10.
+  - Input `Σ_E` is separate from the storage `G` (p. 49); p. 26 is only Beispiel 1.2.12's
+    hypothesis. Reischuk's `k` counts storage tapes, as ours counts work tapes: remove the p. 26
+    caveat (module docstring line 33, registry scope, PR body).
+  - Time is strong (Def. 1.4.2), matching `ComputesInTimeAndSpace`. Space counts visited
+    storage cells (Def. 1.1.2), as `RunPath.space`, except that an untouched final blank cell is
+    not counted: his ≤ CSLib's ≤ his + `k`, so our bound is `O(S)` in his measure for `S ≥ 1`;
+    at `S = 0` no block simulation (his included) keeps zero storage.
+  - Frontier ties input and work alphabets, so a `Bool` machine reads binary input; `Σ_E` is
+    arbitrary in Reischuk.
+- Approach proposed (2026-12-20, awaiting Andras): cite for content (tape count, constant
+  factors, two-value storage), one conventions paragraph in place of per-convention hedges
+  (tape geometry, final-cell discount, per input vs per length, acceptors vs functions, the
+  shared alphabet, `O(S + 1)` at `S = 0`), Arora–Barak as a native-model milestone, no `Δ`
+  generalization.
 
 ## [hs-binary] Hennie–Stearns over a binary alphabet
 
