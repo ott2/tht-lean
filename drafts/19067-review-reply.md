@@ -41,6 +41,8 @@ Thank you for the careful review. All three required changes are addressed in `3
 
 The independent source check is still outstanding, as you note.
 
+**Review requested.** This is a substantial change under `policy/review.md` ("Fresh review after substantial change"). The headline is strengthened, there are new public statements (`exists_computesFunInTimeAndSpace_of_finite_alphabet`, `round_workTapePos`, `workTapePos_runFrom_mem`), and the space proof is new. So a fresh review of the whole PR at `3f058b76f6` is requested, by a reviewer who took no part in the first round.
+
 The description as filed is superseded on three points:
 - the headline is now `exists_computesFunInTimeAndSpace_of_finite_alphabet`;
 - the space is `(2⌈log₂ |Γ|⌉ + 1)S`, no longer derived from the time;
