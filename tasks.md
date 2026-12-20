@@ -24,24 +24,38 @@ machine with two work tapes in O(T log T).
 - New worktree, stacked on `alphabet-reduction` until #19067 lands.
 - State the class-level corollary and check it against frontier's `DTIME`.
 
-## [ntr] Nondeterministic tape reduction, k work tapes to two
+## [ntr] Nondeterministic tape reduction, k work tapes to two (weak form)
 
-`MultiTapeNTM k Γ Λ` to `MultiTapeNTM 2 Γ' Λ'`; the design is in `drafts/issue-ntr-2026-12-20.md`.
-- **Work tapes.** Tape 1 holds the transcript; tape 2 holds the replay scratch, with an origin mark.
-- **Input and output.** Both are simulated live during the guess.
-- **Checking.** Each work tape is checked by a forward replay, then undone backwards, which restores
-  blank without a clean-up sweep.
-- **Doubling checkpoints.** They bound every path, as frontier's `RunsInTime` needs (Isabelle used
-  weak acceptance; this part is new).
+Branch `ntr` (`../cslib-frontier/.worktrees/ntr`, local only). The plan (Andras, 2026-12-20): port
+the Isabelle weak-acceptance NTR (guess, then verify), with no doubling scheme, and get strong
+`NTIME` from a separate generic weak-to-strong theorem (`[weak-strong]`). Don't post a design
+first; `drafts/issue-ntr-2026-12-20.md` and `drafts/issue-4213-reply-2-2026-12-20.md` are on
+hold, and the issue draft's doubling scheme is superseded.
 
 **Left:**
-- Andras posts the issue, then the #4213 reply (`drafts/issue-4213-reply-2-2026-12-20.md`, fill in
-  the issue number); record both in `posts/`.
-- Milestone 1: the transcript factorisation, with no machine (entries chained by `Tr`, input
-  consistent, each tape's projection replays from blank, iff a computation path). New worktree
-  `ntr` from `origin/main`.
-- Milestone 2: the machine, the correspondence of halted paths, and the `RunsInTime` transfer
-  with `c, d` depending only on `k`; a registry entry.
+- Milestone 1 is done (`e7edfa2f6a`, `MultiTape/TapeReduction/Transcript.lean`):
+  - `isRun_iff`: a transcript is a run iff its control checks and every tape replays.
+  - `IsRun.exists_relSeries` and `exists_isRun_of_relSeries`: runs are series of running steps.
+- Next: the per-tape check on one scratch tape (forward replay, then undo through the
+  transcript), as a lemma about `Replays`, before any machine.
+- Then the machine `MultiTapeNTM k Γ Λ → MultiTapeNTM 2 Γ' Λ'`, built on the input embedding `ι`:
+  - halted paths correspond, with mapped output;
+  - an accepting path of time `T` gives one of time `≤ c * T + d`.
+
+## [weak-strong] Weak and strong time-bounded acceptance agree for constructible t
+
+BGW p. 610 and p. 617: equal families when f is constructible. Not claimed without that.
+Balcázar–Díaz–Gabarró: Andras to give a locator (the pages on file don't cover it).
+
+**Left:**
+- State weak acceptance for `MultiTapeNTM`: some computation path within `t` halts with output
+  `[true]`.
+- Theorem: weak `O(t)` with `TimeConstructible t` gives `NTIME`.
+  - Reuse `MultiTapeMachine.withClock` (`Machine/Clock.lean`, unary budget tape) and
+    `StepCounter`.
+  - Missing: building a budget of `c * t n` cells from binary `t n` in `O(t)`.
+  - Missing: a clocked-out path halts with its output so far, which may already be `[true]`; it
+    must not accept.
 
 ## [ntm-ar] Nondeterministic alphabet reduction
 
