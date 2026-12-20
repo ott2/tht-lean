@@ -30,7 +30,7 @@ port is a clean break from it.
   audit); `checks/`: Lean check files. `scratch/`: throwaway files (ignored).
   `sources/<BibKey>.md`: verbatim source passages (transcribed by Andras) behind cited
   headlines. `refs.bib` (ignored symlink) is the central bibliography, canonical for entries and
-  their `annote`s. `papers/` links to its papers directory (the Arora and Barak 2007 web draft is
+  their `annote`s; look entries up with `bibtool -X <key> refs.bib` (case-insensitive key match). `papers/` links to its papers directory (the Arora and Barak 2007 web draft is
   `arorabarak-book.pdf`); `papers/references.bib` there is a stale stray, not the database.
 - `prompt.md` (untracked): the forward-looking resume for the next session.
 
