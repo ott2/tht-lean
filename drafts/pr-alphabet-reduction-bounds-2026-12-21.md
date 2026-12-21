@@ -8,7 +8,7 @@ Title: feat(Machines/Turing/MultiTape): alphabet reduction within time and space
 
 Depends-on: #19067
 
-This PR is the upper layer of the alphabet-reduction split ([scope review on #19067](https://github.com/cslib-community/cslib-frontier/pull/19067#pullrequestreview-6433294547)). #19067 provides the simulator `Turing.MultiTapeTM.alphabetReduce` and its step-by-step simulation. This PR adds the finite-machine theorem, Reischuk's *Alphabet-Reduktion* with explicit constants. It also adds the theorem's comparison with the sources, its registry entry and the Arora–Barak audit rows for #4711. Its own diff is one new module, `MultiTape/AlphabetReduction/TimeSpace.lean`, plus the registry entry and the two audit files. The statements and proofs are those reviewed on #19067 up to `422b144a87`.
+This PR proves Reischuk's *Alphabet-Reduktion* with explicit constants for the native multitape model: a function computed by a machine over a finite alphabet `Γ` is computed by a machine with the same number of work tapes whose work tapes hold only two values, within a constant factor of its time and space. It uses the simulator `Turing.MultiTapeTM.alphabetReduce` of #19067. Its diff is one new module, `MultiTape/AlphabetReduction/TimeSpace.lean`, the registry entry `multitape-alphabet-reduction` and the Arora–Barak audit rows for #4711.
 
 **Results** (`MultiTape/AlphabetReduction/TimeSpace.lean`):
 - `Turing.MultiTapeTM.ComputesInTimeAndSpace.alphabetReduce`: a computation of `tm` from `x.map ι` to `y.map ι` within time `t` and space `s` is a computation of the simulator from `x` to `y` within time `3 * w * t` and space `(2 * w + 1) * s`. The space bound comes from #19067's `workTapePos_runFrom_mem`, with one interval of `2 * w + 1` cells per cell visited by `tm`;
@@ -38,6 +38,8 @@ So the result covers their claim in the native model only, and no conversion bet
 - **Registry.** The entry `multitape-alphabet-reduction` (`CslibFrontierResults/Entries/AlphabetReduction.lean`) records both sources, with `review := .recorded`. It lists the declarations of `TimeSpace.lean`, and its scope gives the model correspondence above.
 - **Source checks.** The independent source check on #19067 was partial: it covered Arora–Barak, not Reischuk's printed page. András Z. Salamon checked Reischuk's statement, proof and definitions against the printed book.
 - **Audit.** In `results/`, row 1.8 and exercise 1 §5 are "covered in the native model". The coverage table was regenerated with `tools/viz/audits.py`: Lemma 50 / 5 / 54.6%, Exercise 124 / 39 / 54.9%, All 351 / 67 / 61.5%.
+
+**Provenance.** This module was first proposed inside #19067 and was split out at the reviewer's request ([scope review](https://github.com/cslib-community/cslib-frontier/pull/19067#pullrequestreview-6433294547)), so that the simulator and this theorem are reviewed separately. The discussion of the source correspondence is on #19067.
 
 Authors of new files: András Z. Salamon (originator and the person whose agents did the work).
 
