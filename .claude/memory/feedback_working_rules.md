@@ -53,3 +53,5 @@ commit for a PR):
 - a PR to `prs/<number>-<slug>.md`, with the diff as filed beside it
   (`gh pr diff <number> > prs/<number>-<slug>.diff`);
 - an issue comment to `posts/issue-<number>-<date>.md`.
+
+GNU sed is available as `gsed` (Andras, 2026-12-21): use it for in-place edits that need GNU features such as `\b` or `-i` without a suffix argument; BSD `sed` silently lacks `\b`.

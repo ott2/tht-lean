@@ -23,3 +23,4 @@ The Lean port of Andras's ndtht results to cslib-frontier. Notes live here; Lean
 - [feedback-prompt-forward-looking](feedback_prompt_forward_looking.md) — `prompt.md` is an untracked forward-looking resume; narrative goes in `history/`
 - [feedback-store-source-text](feedback_store_source_text.md) — transcribed source passages go verbatim into sources/<BibKey>.md at once
 - [reference-bibtool-lookup](reference_bibtool_lookup.md) — find central bib entries with bibtool -X <key> refs.bib
+- [feedback-qualified-names](feedback_qualified_names.md) — no short unqualified names in broad frontier namespaces; module-specific namespace or private

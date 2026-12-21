@@ -1,21 +1,25 @@
 # Tasks
 
-## [ar-pr-review] Respond to review on frontier PR #19067 (alphabet reduction)
+## [ar-pr-review] Alphabet reduction: #19067 (simulator) and the stacked time-space PR
+
+Split after the scope review (`prs/19067-review-3.md`), #19067 = lower layer (Andras,
+2026-12-21).
 
 **Left:**
-- Second review (edemaine, `prs/19067-review-2.md`) is answered and pushed (head `ad3ccd37a6`,
-  a merge of `origin/main` for the `CslibFrontier.lean` conflict): `3e892abd4d` (bib), `83898e7dd5` (two-valued storage, `blankZero`, reuse items),
-  `e4ef32da10` (model against each source, rounds, width-one witness, registry, audit rows),
-  `db4834de28` (`InputMap` module), `03b704afd5` (import). Full checks and axioms pass at
-  `03b704afd5`; the duplicate scans can't run locally (stale `.olean` headers) and are left to
-  CI. Drafts ready for Andras to post: `drafts/19067-reply-2-2026-12-20.md` and the new PR
-  body `drafts/19067-body-2026-12-20.md`; then move them to `prs/`.
-- Conventions and per-source correspondences: `conventions.md`; source texts in `sources/`.
+- Andras: post `drafts/19067-reply-3-2026-12-21.md`; replace #19067's title and body with
+  `drafts/19067-body-2026-12-21.md`; open the stacked PR from `ott2:alphabet-reduction-bounds`
+  with `drafts/pr-alphabet-reduction-bounds-2026-12-21.md`; fill its number for #NNNN in the
+  three texts and post `drafts/4711-comment-2026-12-21.md`. Then move the drafts to `prs/`.
+- Watch CI on both heads: `alphabet-reduction` `e4f8f7d58e` (the clash with main's
+  `Cfg.inputSymbol_map` is fixed), `alphabet-reduction-bounds` `eb64a1c45c`
+  (worktree `../cslib-frontier/.worktrees/alphabet-reduction-bounds`). The duplicate scans only
+  run in CI.
+- When #19067 lands, merge main into `alphabet-reduction-bounds` (stacked layers merge main
+  after lower PRs land).
+- Registry `multitape-alphabet-reduction` is `review := .recorded`; the source check on
+  Reischuk's printed page is still partial.
 - `SalamonWehar2026`: follow the central entry once `~/bib` files `inbox/afp-multitape.bib`.
-- Watch #19067 for further review and CI; fix on branch `alphabet-reduction`
-  (`../cslib-frontier/.worktrees/alphabet-reduction`), push only on Andras's request.
-- The registry entry `multitape-alphabet-reduction` is `review := .recorded`; the independent
-  source check is requested on the PR.
+- Conventions and per-source correspondences: `conventions.md`; source texts in `sources/`.
 
 ## [hs-binary] Hennie–Stearns over a binary alphabet
 

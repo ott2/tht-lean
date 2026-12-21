@@ -1,8 +1,8 @@
-import CslibFrontier.Computability.Machines.Turing.MultiTape.AlphabetReduction
+import CslibFrontier.Computability.Machines.Turing.MultiTape.AlphabetReduction.TimeSpace
 #print axioms Turing.MultiTapeTM.exists_computesFunInTimeAndSpace_of_finite_alphabet
 #print axioms Turing.MultiTapeTM.ComputableInTimeAndSpace.of_finite_alphabet
 #print axioms Turing.MultiTapeTM.ComputesInTimeAndSpace.alphabetReduce
 #print axioms Turing.MultiTapeTM.alphabetReduce_runFrom
 #print axioms Turing.MultiTapeTM.alphabetReduce_workTapes_ne
-#print axioms Turing.BlockCode.blankZero_twoValued
-#print axioms Turing.Cfg.inputSymbol_map
+#print axioms Turing.MultiTapeTM.AlphabetReduction.BlockCode.blankZero_twoValued
+#print axioms Turing.InputMap.inputSymbol_map_of_inputPos_eq
