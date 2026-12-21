@@ -6,8 +6,8 @@
 
 **Left:**
 - #19996 at `2d6d3ae32e` (code review approved at `dc68aece67`; dequeued by Erik over the Reischuk
-  tape comparison). Reply 3 and description posted (`prs/19996-*-3-2026-12-21.md`); Erik to choose: keep the registry entry with the input tape
-  settled as a choice the source leaves open, or drop it and track the comparison in #4711.
+  tape comparison). Reply 3 and description posted (`prs/19996-*-3-2026-12-21.md`).
+  Erik to choose: keep the registry entry with the input tape settled as a choice the source leaves open, or drop it and track the comparison in #4711.
   Keep rows 1.8 and 1 §5 Partial and #4711 open for the tape-model conversion.
 - `SalamonWehar2026`: follow the central entry once `~/bib` files `inbox/afp-multitape.bib`.
 - Conventions and per-source correspondences: `conventions.md`; source texts in `sources/`.
