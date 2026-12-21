@@ -6,12 +6,11 @@ Split after the scope review (`prs/19067-review-3.md`), #19067 = lower layer (An
 2026-12-21).
 
 **Left:**
-- #19067 (lower): whole review `prs/19067-review-4.md` answered in `d4b517eb1d` (pushed); Andras
-  to post `drafts/19067-reply-4-2026-12-21.md`. CI was green at `e4f8f7d58e`. The title shows
-  extra spaces ("simulator   over"); Andras may want to tidy it.
-- #19996 (upper): source check `prs/19996-review-1.md` answered in `652d49c452` and restacked on
-  `d4b517eb1d` (`057f921a0b`, pushed). Andras to post `drafts/19996-reply-2-2026-12-21.md` and
-  paste `drafts/19996-body-2-2026-12-21.md` as the description.
+- #19067 (lower) is APPROVED at `d4b517eb1d` (CI green); a write-access non-author queues it.
+  Don't push to `alphabet-reduction` (it would replace the approved head). Andras: paste
+  `drafts/19067-body-4-2026-12-21.md` (adds the Revisions history; the head is unchanged).
+- #19996 (upper, `057f921a0b`): Andras: paste `drafts/19996-body-2-2026-12-21.md`. CI running.
+  Ordinary code review still to come.
 - When #19067 lands, merge main into `alphabet-reduction-bounds`.
 - `SalamonWehar2026`: follow the central entry once `~/bib` files `inbox/afp-multitape.bib`.
 - Conventions and per-source correspondences: `conventions.md`; source texts in `sources/`.

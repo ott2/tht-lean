@@ -26,3 +26,4 @@ The Lean port of Andras's ndtht results to cslib-frontier. Notes live here; Lean
 - [feedback-qualified-names](feedback_qualified_names.md) — no short unqualified names in broad frontier namespaces; module-specific namespace or private
 - [feedback-source-quotes](feedback_source_quotes.md) — short source quotations on PRs are fine; no copyright hedging
 - [feedback-replies-name](feedback_replies_name.md) — every drafted reply ends with an AI-assistance line naming Andras
+- [feedback-draft-format](feedback_draft_format.md) — drafts are paste-ready, no header; descriptions end with a Revisions section
