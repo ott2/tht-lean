@@ -41,10 +41,11 @@ AI workers) is to be coordinated later.
   `Bool`); O(·) built into `DTIME`/`NTIME`; constructibility means computing t(n) in binary; NTM
   acceptance is output `[true]`, and stuck paths reject.
 
-**State:** alphabet reduction is frontier PR #19067 (opened 2026-12-20), branch
-`alphabet-reduction` in `.worktrees/alphabet-reduction`, registry entry
-`multitape-alphabet-reduction`; its description and diff as filed are in `prs/`
-(`19067-alphabet-reduction.{md,diff}`).
+**State:** alphabet reduction was split. The simulator layer, #19067 (branch
+`alphabet-reduction`), landed on main at `443e78501c` on 2026-12-21. The time-and-space theorem
+with the registry entry `multitape-alphabet-reduction` is #19996 (branch
+`alphabet-reduction-bounds`, worktree `.worktrees/alphabet-reduction-bounds`), under review.
+Filed texts are in `prs/`.
 See [[feedback-frontier-prs]].
 
 This notes repo is public as `github.com/ott2/tht-lean` (remote `origin`, Apache 2.0) since
