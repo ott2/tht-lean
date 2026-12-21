@@ -48,6 +48,7 @@ gate "mk_all --check" lake exe mk_all --check
 gate "lint_style" python3 -B scripts/lint_style.py
 gate "results_registry --from-source" python3 -B scripts/results_registry.py --from-source
 gate "check_bib_sources" python3 -B scripts/check_bib_sources.py
+gate "changed-file lints" python3 -B scripts/check_changed_files.py --base "$base" --source-only
 gate "check_hygiene" python3 -B scripts/check_hygiene.py
 advise "unused and proof-only imports" \
   python3 -B scripts/frontier_lint.py dead-code --pure-imports --base "$base"

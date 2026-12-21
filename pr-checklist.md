@@ -20,7 +20,7 @@ What a PR from this project has to pass, learned from #19067 (first review:
 - `lake lint` of the affected modules, `lake exe mk_all --check` (every file imported from
   `CslibFrontier.lean`), `scripts/lint_style.py` (lines ≤ 100 characters, files ≤ 2000 lines).
 - `scripts/results_registry.py --from-source` (the `register_result` entry),
-  `scripts/check_bib_sources.py` (new `references.bib` records), `scripts/check_hygiene.py`.
+  `scripts/check_bib_sources.py` (new `references.bib` records), `scripts/check_hygiene.py`, `scripts/check_changed_files.py --source-only` (changed-file lints, e.g. an `@[expose]` section with no definition; CI also runs its module-doc name lint, which needs a full build).
 - An axiom audit in `CslibFrontierTests.Axioms`: only `propext`, `Classical.choice`,
   `Quot.sound`. No `sorry`, `axiom`, `native_decide`, `opaque`, `import all` or `set_option`.
 
