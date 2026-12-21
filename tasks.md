@@ -6,18 +6,13 @@ Split after the scope review (`prs/19067-review-3.md`), #19067 = lower layer (An
 2026-12-21).
 
 **Left:**
-- The stacked PR is #19996 (`prs/19996-alphabet-reduction-bounds.md`). Andras: post
-  `drafts/19067-reply-3-2026-12-21.md`, replace #19067's title and body with
-  `drafts/19067-body-2026-12-21.md`, post `drafts/4711-comment-2026-12-21.md`; then move them
-  to `prs/`.
-- Watch CI on both heads: `alphabet-reduction` `e4f8f7d58e` (the clash with main's
-  `Cfg.inputSymbol_map` is fixed), `alphabet-reduction-bounds` `eb64a1c45c`
-  (worktree `../cslib-frontier/.worktrees/alphabet-reduction-bounds`). The duplicate scans only
-  run in CI.
-- When #19067 lands, merge main into `alphabet-reduction-bounds` (stacked layers merge main
-  after lower PRs land).
-- Registry `multitape-alphabet-reduction` is `review := .recorded`; the source check on
-  Reischuk's printed page is still partial.
+- #19067 (lower): whole review `prs/19067-review-4.md` answered in `d4b517eb1d` (pushed); Andras
+  to post `drafts/19067-reply-4-2026-12-21.md`. CI was green at `e4f8f7d58e`. The title shows
+  extra spaces ("simulator   over"); Andras may want to tidy it.
+- #19996 (upper, head `b91c478265`): source check claimed by `codex-source-19996` (until
+  01:45Z). After its verdict, merge `alphabet-reduction` into `alphabet-reduction-bounds`
+  (restack on `d4b517eb1d`), build, push.
+- When #19067 lands, merge main into `alphabet-reduction-bounds`.
 - `SalamonWehar2026`: follow the central entry once `~/bib` files `inbox/afp-multitape.bib`.
 - Conventions and per-source correspondences: `conventions.md`; source texts in `sources/`.
 

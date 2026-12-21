@@ -1,6 +1,4 @@
-Draft comment on #4711 (Arora–Barak coverage), for András to post once the stacked PR is open.
-It keeps the full native result and the source correspondence visible there, as the scope
-review on #19067 asked.
+Posted on #4711 by András Z. Salamon (`ott2`), 2026-12-21.
 
 ---
 
