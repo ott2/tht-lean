@@ -70,7 +70,11 @@ changing upstream) or ours (local to a construction).
 | Space | Not in Claim 1.8; Def. 4.1 counts ever-nonblank cells (audit: source issue) | Visited cells | — |
 | Status | | | Audit: "Covered in the native model" (row 1.8, exercise 1 §5) |
 
-### Salamon and Wehar, AFP *Multitape Alphabet Reduction* (Isabelle; from the AFP abstract and our module docs: Andras to confirm details)
+### Salamon and Wehar, AFP *Multitape Alphabet Reduction* (Isabelle)
+
+From the AFP abstracts, which Andras proofread, and our module docs; not checked against the
+Isabelle proofs (in `../ndtht`, read-only). Where the NTH work needs a detail, check the proofs;
+if they differ from the abstract, record what the proofs say.
 
 | Aspect | AFP entry | Native |
 |---|---|---|
