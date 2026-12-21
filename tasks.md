@@ -38,6 +38,12 @@ pass, `checks/ntr_axioms.lean`):
 - `exists_halted_simulator_iff`: the halted outputs agree.
 
 **Left:**
+- Merge `origin/main` into `ntr` (far behind; not yet a PR, so merge freely).
+- Lessons from #19067 to apply before any PR:
+  - `@[expose] public section` only in files that declare definitions (`Complete.lean`,
+    `Sound.lean` and `TapeReduction.lean` have only theorems), by the changed-file lint;
+  - the full names of new declarations must be specific (`git grep` main for each);
+  - one caller makes a helper private.
 - `Finite` instances for `Phase k Λ` and `Sym k Γ Λ` (needs `Finite (Action k Γ Λ)`).
 - Before a PR, go through `pr-checklist.md`:
   - make the helpers private where they have no outside caller;
