@@ -46,7 +46,7 @@ Time:
 > $time_M(X) \le T(|X|)$. ... Ein Akzeptor $M$ heißt schwach $T$-zeitbeschränkt, falls es für
 > alle $X \in \Sigma_E^{*} \cap L(M)$ eine akzeptierende Berechnung der Länge höchstens $T(|X|)$
 > gibt. Analog sei schwach platzbeschränkt definiert. Ist $\mathcal{C}$ ein Komplexitätsmaß und
-> $\mathcal{T}$ eine Menge von Funktionen, so heiße $M$ $\mathcal{T}$-beschränkt bezüglich des
+> $\mathcal{T}$ eine Menge von Funktionen, so heiße $M$ $T$-beschränkt bezüglich des
 > Maßes $\mathcal{C}$, falls ein $T \in \mathcal{T}$ existiert, so daß $M$ $T$-beschränkt ist
 > bezüglich $\mathcal{C}$.
 
@@ -80,7 +80,8 @@ Space:
 
 `enliches` → `endliches`; `TM_Akzeptoren` → `TM-Akzeptoren`; `verwended` → `verwenden`;
 `maschine` → `Maschine`; `nich` → `nicht` (twice); `$M$ wird auf der Spur $i$` → `$M_i$ …`
-(confirmed by Andras: the example uses $M_1$, $M_2$ and $M_i$). Uncertain:
-`T-beschränkt bezüglich` (with a set $\mathcal{T}$) → `$\mathcal{T}$-beschränkt`. The line
+(confirmed by Andras: the example uses $M_1$, $M_2$ and $M_i$). The
+first `T-beschränkt` of the last sentence of Definition 1.4.2 is a plain `T` in the print, though
+it is defined for a set $\mathcal{T}$ (Andras, 2026-12-21). The line
 $T_M \colon n \mapsto \{time_M(X) \mid X \in \Sigma_E^n\}$ is as in the print (Andras,
 2026-12-21).
