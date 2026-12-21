@@ -25,3 +25,4 @@ The Lean port of Andras's ndtht results to cslib-frontier. Notes live here; Lean
 - [reference-bibtool-lookup](reference_bibtool_lookup.md) — find central bib entries with bibtool -X <key> refs.bib
 - [feedback-qualified-names](feedback_qualified_names.md) — no short unqualified names in broad frontier namespaces; module-specific namespace or private
 - [feedback-source-quotes](feedback_source_quotes.md) — short source quotations on PRs are fine; no copyright hedging
+- [feedback-replies-name](feedback_replies_name.md) — every drafted reply ends with an AI-assistance line naming Andras
