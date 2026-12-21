@@ -48,7 +48,7 @@ changing upstream) or ours (local to a construction).
 
 | Aspect | Reischuk | Native | Effect on the citation |
 |---|---|---|---|
-| Machines | TM-Akzeptoren with storage `G` (p. 49); input alphabet `Σ_E` separate | Input tape separate from work tapes | His `k` storage tapes = our `k` work tapes. p. 26 (no separate input tape) is only Beispiel 1.2.12's hypothesis |
+| Machines | TM-Akzeptoren with storage `G` (p. 49); a `k`-Band TM has `k` linear bands, one head each (p. 11); with several linear bands, as a rule no separate input or output tape: the first work band holds the input, another the output (§1.1.2) | Separate read-only input and write-only output, plus `k` work tapes | Open: by the §1.1.2 rule his `k` includes the input band, so his `k`-Band DTM is not literally ours with `k` work tapes; p. 49 alone does not settle it. Conversion (copy the input to a work tape) not formalised |
 | Storage alphabet | Two elements, `{β, 1}`; proof: `log \|Σ\|` bits, `β` for 0 | Cells `Option Bool` | Matched by `blankZero` + `alphabetReduce_workTapes_ne` |
 | Input alphabet | Arbitrary `Σ_E` | Binary (single alphabet) | Deviation, stated |
 | Time | `time_M(X)` = length of the computation; `T`-bounded: `≤ T(\|X\|)` for all `X` (Def. 1.4.2); weak form named separately | Strong, per input | Match |
@@ -101,7 +101,7 @@ if they differ from the abstract, record what the proofs say.
 - **One alphabet for all tapes.** It forces binary input for binary machines, and the
   embeddings `Sum.inl` and `ι` everywhere. A hierarchy over a fixed input alphabet may want a
   separate input alphabet.
-- **Tape counts.** CSLib's `k` excludes the input and output tapes; Arora–Barak's includes both,
+- **Tape counts.** CSLib's `k` excludes the input and output tapes; Arora–Barak's includes both, Reischuk's by default includes them (§1.1.2),
   and the AFP entries include the input. Every cited tape count needs the translation.
 - **Space at zero.** CSLib counts start cells, while Reischuk discounts an untouched final cell.
   The two differ by at most `k`, which matters only for constant space.

@@ -78,6 +78,15 @@ Fragments typed by Andras (2026-12-21); the full text is still to come. The band
 (As typed; the second clause seems to lack a verb, e.g. "erleichtert". The section goes on to
 define $h$-Kopf, $d$-dimensionale and Baum-TMs.)
 
+## Section 1.1.2, after the figure of a machine with a 2-dimensional storage
+
+> Bei Maschinen mit mehreren linearen Bändern verzichten wir in der Regel auf ein separates
+> Eingabe- und Ausgabeband. Stattdessen wird das erste Arbeitsband gleichzeitig für die Eingabe
+> verwendet und ein weiteres für die Ausgabe. Nur in besonderen Fällen, etwa bei Maschinen mit
+> einem Einweg-Eingabeband ist diese Vereinfachung nicht möglich. Maschinen, bei denen die
+> Eingabe nur einmal von links nach rechts gelesen werden kann und die vor dem Lesen eines neuen
+> Eingabesymbols ein weiteres Ausgabesymbol generieren, nennt man on-line-TM.
+
 ## pp. 7–8, Definition 1.1.2, and the convention just after it
 
 > ... Die Menge der Speicherzellen, in denen $M$ Information speichert, besteht aus genau den
