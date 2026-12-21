@@ -47,7 +47,7 @@ Time:
 > alle $X \in \Sigma_E^{*} \cap L(M)$ eine akzeptierende Berechnung der Länge höchstens $T(|X|)$
 > gibt. Analog sei schwach platzbeschränkt definiert. Ist $C$ ein Komplexitätsmaß und $T$ eine
 > Menge von Funktionen, so heiße $M$ $T$-beschränkt bezüglich des Maßes $C$, falls ein
-> $T \in T$ existiert, so daß $M$ $T$-beschränkt ist bezüglich $\mathcal{C}$.
+> $T \in \mathcal{T}$ existiert, so daß $M$ $T$-beschränkt ist bezüglich $\mathcal{C}$.
 
 Space:
 
@@ -80,7 +80,7 @@ Space:
 `enliches` → `endliches`; `TM_Akzeptoren` → `TM-Akzeptoren`; `verwended` → `verwenden`;
 `maschine` → `Maschine`; `nich` → `nicht` (twice); `$M$ wird auf der Spur $i$` → `$M_i$ …`
 (confirmed by Andras: the example uses $M_1$, $M_2$ and $M_i$). In the
-last sentence of Definition 1.4.2 every symbol is plain, the set of functions and its member
-both `T`, except the final $\mathcal{C}$ (Andras, 2026-12-21). The line
+last sentence of Definition 1.4.2 the symbols are plain except in its final clause,
+"$T \in \mathcal{T}$ ... bezüglich $\mathcal{C}$" (Andras, 2026-12-21). The line
 $T_M \colon n \mapsto \{time_M(X) \mid X \in \Sigma_E^n\}$ is as in the print (Andras,
 2026-12-21).
