@@ -5,10 +5,10 @@
 #19067 (simulator) landed on main at `443e78501c` (2026-12-21).
 
 **Left:**
-- #19996 at `3ff8dfbb95` (code review approved at `dc68aece67`; dequeued by Erik over the Reischuk
+- #19996 at `2d6d3ae32e` (code review approved at `dc68aece67`; dequeued by Erik over the Reischuk
   tape comparison). Post `drafts/19996-reply-3-2026-12-21.md` and the description
-  `drafts/19996-body-3-2026-12-21.md`; Erik to choose: keep the registry entry with the input-tape
-  deviation stated, or drop it and track the comparison in #4711.
+  `drafts/19996-body-3-2026-12-21.md`; Erik to choose: keep the registry entry with the input tape
+  settled as a choice the source leaves open, or drop it and track the comparison in #4711.
   Keep rows 1.8 and 1 §5 Partial and #4711 open for the tape-model conversion.
 - `SalamonWehar2026`: follow the central entry once `~/bib` files `inbox/afp-multitape.bib`.
 - Conventions and per-source correspondences: `conventions.md`; source texts in `sources/`.

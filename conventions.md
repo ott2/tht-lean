@@ -48,7 +48,7 @@ changing upstream) or ours (local to a construction).
 
 | Aspect | Reischuk | Native | Effect on the citation |
 |---|---|---|---|
-| Machines | TM-Akzeptoren with storage `G` (p. 49); a `k`-Band TM has `k` linear bands, one head each (p. 11); with several linear bands, as a rule no separate input or output tape: the first work band holds the input, another the output (§1.1.2) | Separate read-only input and write-only output, plus `k` work tapes | Open, and the text does not settle it: nothing in §1.4 up to p. 54 (Thm. 1.4.8, Cor. 1.4.9, Thm. 1.4.10) fixes input placement or alphabets (Andras, 2026-12-21). Under the §1.1.2 default his `k` includes the input band, unlike ours; conversion (copy the input to a work tape) not formalised |
+| Machines | TM-Akzeptoren with storage `G` (p. 49); a `k`-Band TM has `k` linear bands, one head each (p. 11); with several linear bands, as a rule no separate input or output tape: the first work band holds the input, another the output (§1.1.2) | Separate read-only input and write-only output, plus `k` work tapes | Left open by the source: nothing in §1.4 up to p. 54 (Thm. 1.4.8, Cor. 1.4.9, Thm. 1.4.10) fixes input placement or alphabets (Andras, 2026-12-21). We settle it with a separate input tape, so his `k` = our `k`; the §1.1.2 default reading (input on band 1) is not treated |
 | Storage alphabet | Two elements, `{β, 1}`; proof: `log \|Σ\|` bits, `β` for 0 | Cells `Option Bool` | Matched by `blankZero` + `alphabetReduce_workTapes_ne` |
 | Input alphabet | Arbitrary `Σ_E` | Binary (single alphabet) | Deviation, stated |
 | Time | `time_M(X)` = length of the computation; `T`-bounded: `≤ T(\|X\|)` for all `X` (Def. 1.4.2); weak form named separately | Strong, per input | Match |
