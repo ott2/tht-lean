@@ -1,8 +1,8 @@
-Draft description for the new PR stacked on #19067, for András to open from
-`ott2:alphabet-reduction-bounds` (head `eb64a1c45c`, on #19067's head `e4f8f7d58e`). Replace
-#NNNN in the #19067 texts with this PR's number once it is open.
-
 Title: feat(Machines/Turing/MultiTape): alphabet reduction within time and space
+PR: https://github.com/cslib-community/cslib-frontier/pull/19996
+Opened: 2026-12-21, from `ott2:alphabet-reduction-bounds` at `eb64a1c45c`, stacked on #19067
+
+The body below is the draft as opened.
 
 ---
 

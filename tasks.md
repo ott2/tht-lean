@@ -6,10 +6,10 @@ Split after the scope review (`prs/19067-review-3.md`), #19067 = lower layer (An
 2026-12-21).
 
 **Left:**
-- Andras: post `drafts/19067-reply-3-2026-12-21.md`; replace #19067's title and body with
-  `drafts/19067-body-2026-12-21.md`; open the stacked PR from `ott2:alphabet-reduction-bounds`
-  with `drafts/pr-alphabet-reduction-bounds-2026-12-21.md`; fill its number for #NNNN in the
-  three texts and post `drafts/4711-comment-2026-12-21.md`. Then move the drafts to `prs/`.
+- The stacked PR is #19996 (`prs/19996-alphabet-reduction-bounds.md`). Andras: post
+  `drafts/19067-reply-3-2026-12-21.md`, replace #19067's title and body with
+  `drafts/19067-body-2026-12-21.md`, post `drafts/4711-comment-2026-12-21.md`; then move them
+  to `prs/`.
 - Watch CI on both heads: `alphabet-reduction` `e4f8f7d58e` (the clash with main's
   `Cfg.inputSymbol_map` is fixed), `alphabet-reduction-bounds` `eb64a1c45c`
   (worktree `../cslib-frontier/.worktrees/alphabet-reduction-bounds`). The duplicate scans only
