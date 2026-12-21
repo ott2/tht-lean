@@ -5,7 +5,7 @@
 #19067 (simulator) landed on main at `443e78501c` (2026-12-21).
 
 **Left:**
-- #19996 at `dc68aece67` (main merged): Andras to paste `drafts/19996-body-2-2026-12-21.md`.
+- #19996 at `dc68aece67` (main merged; description `prs/19996-body-2-2026-12-21.md`).
   Waiting for independent code review and the source follow-up on the revised registration.
   Keep rows 1.8 and 1 §5 Partial and #4711 open for the tape-model conversion.
 - `SalamonWehar2026`: follow the central entry once `~/bib` files `inbox/afp-multitape.bib`.
