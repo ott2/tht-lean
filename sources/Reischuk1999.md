@@ -63,6 +63,13 @@ Not yet transcribed. Andras (2026-12-21): Definition 1.1.1 "quite clearly states
 one-way infinite". The verbatim sentence, with the head start and the left-end behaviour, is still
 to be typed in.
 
+## Definition 1.1.3 (TM-Speicher)
+
+Fragments typed by Andras (2026-12-21); the full text is still to come. The band may be
+"einseitig oder zweiseitig unendlich":
+
+> Als Knotenmenge wählt man entweder die natürlichen oder die ganzen Zahlen
+
 ## pp. 7–8, Definition 1.1.2, and the convention just after it
 
 > ... Die Menge der Speicherzellen, in denen $M$ Information speichert, besteht aus genau den
