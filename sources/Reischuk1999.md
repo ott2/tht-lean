@@ -31,6 +31,9 @@ key is `Reischuk1999`):
 
 ## p. 46, Definition 1.4.2 (time and space measures)
 
+In the print the time and space parts are interleaved; they were transcribed as two pieces, so
+the text below is complete for our purposes but not contiguous (`...` marks the joins).
+
 Time:
 
 > Das Zeitkomplexitätsmaß mißt die Anzahl der Rechenschritte einer Maschine. Für eine DTM $M$
@@ -78,5 +81,6 @@ Space:
 `enliches` → `endliches`; `TM_Akzeptoren` → `TM-Akzeptoren`; `verwended` → `verwenden`;
 `maschine` → `Maschine`; `nich` → `nicht` (twice); `$M$ wird auf der Spur $i$` → `$M_i$ …`
 (confirmed by Andras: the example uses $M_1$, $M_2$ and $M_i$). Uncertain:
-`T-beschränkt bezüglich` (with a set $\mathcal{T}$) → `$\mathcal{T}$-beschränkt`. Left as typed: $T_M \colon n \mapsto \{time_M(X) \mid \dots\}$ has no
-$\max$, unlike $S_M$; presumably $\max$ in the print.
+`T-beschränkt bezüglich` (with a set $\mathcal{T}$) → `$\mathcal{T}$-beschränkt`. The line
+$T_M \colon n \mapsto \{time_M(X) \mid X \in \Sigma_E^n\}$ is as in the print (Andras,
+2026-12-21).
