@@ -54,7 +54,7 @@ Space:
 > Definition 1.1.2). ... $S_M : n \mapsto \max \{space_M(X) \mid X \in \Sigma_E^n\}$. ... Eine
 > Maschine ist $S$-platzbeschränkt, falls $S_M \le S$ gilt.
 
-## Definition 1.1.2 (page not recorded), and the convention just after it
+## pp. 7–8, Definition 1.1.2, and the convention just after it
 
 > ... Die Menge der Speicherzellen, in denen $M$ Information speichert, besteht aus genau den
 > Zellen, die während einer Berechnung von einem Kopf betreten werden.
@@ -77,7 +77,6 @@ Space:
 
 `enliches` → `endliches`; `TM_Akzeptoren` → `TM-Akzeptoren`; `verwended` → `verwenden`;
 `maschine` → `Maschine`; `nich` → `nicht` (twice); `$M$ wird auf der Spur $i$` → `$M_i$ …`
-(the two machines' storage on the two tracks); `T-beschränkt bezüglich` (with a set
-$\mathcal{T}$) → `$\mathcal{T}$-beschränkt`. The last two are readings, not certain; check
-against the print. Left as typed: $T_M \colon n \mapsto \{time_M(X) \mid \dots\}$ has no
+(confirmed by Andras: the example uses $M_1$, $M_2$ and $M_i$). Uncertain:
+`T-beschränkt bezüglich` (with a set $\mathcal{T}$) → `$\mathcal{T}$-beschränkt`. Left as typed: $T_M \colon n \mapsto \{time_M(X) \mid \dots\}$ has no
 $\max$, unlike $S_M$; presumably $\max$ in the print.

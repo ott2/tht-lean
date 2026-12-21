@@ -24,3 +24,4 @@ The Lean port of Andras's ndtht results to cslib-frontier. Notes live here; Lean
 - [feedback-store-source-text](feedback_store_source_text.md) — transcribed source passages go verbatim into sources/<BibKey>.md at once
 - [reference-bibtool-lookup](reference_bibtool_lookup.md) — find central bib entries with bibtool -X <key> refs.bib
 - [feedback-qualified-names](feedback_qualified_names.md) — no short unqualified names in broad frontier namespaces; module-specific namespace or private
+- [feedback-source-quotes](feedback_source_quotes.md) — short source quotations on PRs are fine; no copyright hedging
