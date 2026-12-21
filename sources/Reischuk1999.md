@@ -70,6 +70,14 @@ Fragments typed by Andras (2026-12-21); the full text is still to come. The band
 
 > Als Knotenmenge wählt man entweder die natürlichen oder die ganzen Zahlen
 
+## p. 11, Section 1.1.2 (Verschiedene Speichertypen), first item
+
+> $\bullet$ Die $k$-Band TM besitzt als Speicher $k$ lineare Bänder mit je einem Kopf; für
+> $k \ge 2$ dies z.B. das Vergleichen oder Kopieren von Strings.
+
+(As typed; the second clause seems to lack a verb, e.g. "erleichtert". The section goes on to
+define $h$-Kopf, $d$-dimensionale and Baum-TMs.)
+
 ## pp. 7–8, Definition 1.1.2, and the convention just after it
 
 > ... Die Menge der Speicherzellen, in denen $M$ Information speichert, besteht aus genau den
