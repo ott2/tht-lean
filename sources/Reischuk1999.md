@@ -13,7 +13,7 @@ key is `Reischuk1999`):
 > $O(S)$-platzbeschränkten $k$-Band DTM akzeptiert werden, die in ihrem Speicher nur ein
 > zwei-elementiges Alphabet wie etwa $\{\beta,1\}$ verwendet.
 
-**Beweis** (the whole proof):
+**Beweis** (the whole proof, also on p. 54; confirmed by Andras, 2026-12-21):
 
 > Ähnlich wie bei der Simulation durch die universelle TM läßt sich das Alphabet $\Sigma$ einer
 > $k$-Band TM $M$ für eine Sprache $L$ in $DTimeSpace_k(T,S)$ durch binäre Strings fester Länge
