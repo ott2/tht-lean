@@ -55,7 +55,7 @@ changing upstream) or ours (local to a construction).
 | Space | Cells a head enters (Def. 1.1.2), not counting a cell entered, never left, blank unchanged; worst case per length (p. 46) | Visited cells, start cells included, per input | Measures differ by at most `k`; our bound is `O(S)` in his for `S ≥ 1`; at `S = 0` no block simulation keeps storage unused |
 | Object | Languages, `L(M)` | Functions | A language is its characteristic function |
 | Constants | `O(T)`, `O(S)` | `3w·T`, `(2w + 1)·S`, `w = ⌈log₂ (\|Γ\| + 1)⌉` | Explicit; his `\|Σ\|` = our `\|Γ\| + 1` |
-| Storage tapes | Def. 1.1.1: one-way infinite; Def. 1.1.3 (TM-Speicher): node set `ℕ` or `ℤ`, so one-way or two-way bands | Two-way, `ℤ`-indexed; the simulator's heads reach cells `−1` and `−2` | Matches the `ℤ` instance of TM-Speicher if `DTimeSpace_k` admits it (to check: what `k`-Band fixes); a one-way version needs the blocks shifted right, not formalised (#4711) |
+| Storage tapes | Def. 1.1.1: one-way infinite; Def. 1.1.3 (TM-Speicher): node set `ℕ` or `ℤ`; "linear" (p. 11) only distinguishes a band from trees and multidimensional storage (Andras, 2026-12-21), so a `k`-Band TM may have two-way bands | Two-way, `ℤ`-indexed; the simulator's heads reach cells `−1` and `−2` | Match with the `ℤ` instance; head start on a `ℤ` band unchecked |
 | Not checked | Left-end behaviour and head start (Def. 1.1.1), `L(M)`'s acceptance condition, input-head conventions | | |
 
 ### Arora and Barak 2007 web draft, Claim 1.8 (`sources/AroraBarak07.md`)
