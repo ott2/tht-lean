@@ -9,9 +9,9 @@ Split after the scope review (`prs/19067-review-3.md`), #19067 = lower layer (An
 - #19067 (lower): whole review `prs/19067-review-4.md` answered in `d4b517eb1d` (pushed); Andras
   to post `drafts/19067-reply-4-2026-12-21.md`. CI was green at `e4f8f7d58e`. The title shows
   extra spaces ("simulator   over"); Andras may want to tidy it.
-- #19996 (upper, head `b91c478265`): source check claimed by `codex-source-19996` (until
-  01:45Z). After its verdict, merge `alphabet-reduction` into `alphabet-reduction-bounds`
-  (restack on `d4b517eb1d`), build, push.
+- #19996 (upper): source check `prs/19996-review-1.md` answered in `652d49c452` and restacked on
+  `d4b517eb1d` (`057f921a0b`, pushed). Andras to post `drafts/19996-reply-2-2026-12-21.md` and
+  paste `drafts/19996-body-2-2026-12-21.md` as the description.
 - When #19067 lands, merge main into `alphabet-reduction-bounds`.
 - `SalamonWehar2026`: follow the central entry once `~/bib` files `inbox/afp-multitape.bib`.
 - Conventions and per-source correspondences: `conventions.md`; source texts in `sources/`.
