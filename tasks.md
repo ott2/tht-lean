@@ -1,17 +1,13 @@
 # Tasks
 
-## [ar-pr-review] Alphabet reduction: #19067 (simulator) and the stacked time-space PR
+## [ar-pr-review] Alphabet reduction: #19996 (time and space), stacked on landed #19067
 
-Split after the scope review (`prs/19067-review-3.md`), #19067 = lower layer (Andras,
-2026-12-21).
+#19067 (simulator) landed on main at `443e78501c` (2026-12-21).
 
 **Left:**
-- #19067 (lower) is APPROVED at `d4b517eb1d` (CI green); a write-access non-author queues it.
-  Don't push to `alphabet-reduction` (it would replace the approved head). Andras: paste
-  `drafts/19067-body-4-2026-12-21.md` (adds the Revisions history; the head is unchanged).
-- #19996 (upper, `057f921a0b`): Andras: paste `drafts/19996-body-2-2026-12-21.md`. CI running.
-  Ordinary code review still to come.
-- When #19067 lands, merge main into `alphabet-reduction-bounds`.
+- #19996 at `dc68aece67` (main merged): Andras to paste `drafts/19996-body-2-2026-12-21.md`.
+  Waiting for independent code review and the source follow-up on the revised registration.
+  Keep rows 1.8 and 1 §5 Partial and #4711 open for the tape-model conversion.
 - `SalamonWehar2026`: follow the central entry once `~/bib` files `inbox/afp-multitape.bib`.
 - Conventions and per-source correspondences: `conventions.md`; source texts in `sources/`.
 
