@@ -21,6 +21,17 @@ key is `Reischuk1999`):
 > $\beta$. Die Zeit- und Platzkomplexitäten wachsen dabei nur um einen konstanten Faktor, der von
 > der Größe des Bandalphabetes von $M$ abhängt.
 
+## p. 53, Section 1.4.4 (Bandkompression), opening
+
+> In den bei folgenden Abschnitten wollen wir zeigen, daß es bei Komplexitätsuntersuchungen mit
+> Hilfe des TM-Modells auf konstante Faktoren bei den Komplexitätsschranken nicht wesentlich
+> ankommt.
+
+("bei folgenden" as typed, perhaps "nachfolgenden".) Andras (2026-12-21): the section goes on to
+tape reduction; neither Theorem 1.4.8 (Bandkompression) nor Corollary 1.4.9 (the four trivial
+time–space relations) says whether the machines have a separate input tape or which alphabets are
+assumed, and nothing up to the end of p. 54 fixes the setting of Theorem 1.4.10.
+
 ## p. 49, the classes $DTimeSpace_G$
 
 > $\Sigma = \Sigma_E$ sei ein festes endliches Alphabet, $G$ ein Speicher. $\mathcal{M}_G$
@@ -109,7 +120,7 @@ define $h$-Kopf, $d$-dimensionale and Baum-TMs.)
 ## Corrected typing slips
 
 `enliches` → `endliches`; `TM_Akzeptoren` → `TM-Akzeptoren`; `verwended` → `verwenden`;
-`maschine` → `Maschine`; `nich` → `nicht` (twice); `$M$ wird auf der Spur $i$` → `$M_i$ …`
+`maschine` → `Maschine`; `Komplextätsschranken` → `Komplexitätsschranken`; `nich` → `nicht` (twice); `$M$ wird auf der Spur $i$` → `$M_i$ …`
 (confirmed by Andras: the example uses $M_1$, $M_2$ and $M_i$). In the last
 sentence of Definition 1.4.2, the defined notion is "$\mathcal{T}$-beschränkt" (calligraphic, on a
 closer look at the print), while "so daß $M$ $T$-beschränkt ist" has a plain $T$; its
