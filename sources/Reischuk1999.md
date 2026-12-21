@@ -57,6 +57,12 @@ Space:
 > Definition 1.1.2). ... $S_M : n \mapsto \max \{space_M(X) \mid X \in \Sigma_E^n\}$. ... Eine
 > Maschine ist $S$-platzbeschränkt, falls $S_M \le S$ gilt.
 
+## Definition 1.1.1 (storage tapes)
+
+Not yet transcribed. Andras (2026-12-21): Definition 1.1.1 "quite clearly states that tapes are
+one-way infinite". The verbatim sentence, with the head start and the left-end behaviour, is still
+to be typed in.
+
 ## pp. 7–8, Definition 1.1.2, and the convention just after it
 
 > ... Die Menge der Speicherzellen, in denen $M$ Information speichert, besteht aus genau den

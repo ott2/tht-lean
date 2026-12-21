@@ -55,7 +55,8 @@ changing upstream) or ours (local to a construction).
 | Space | Cells a head enters (Def. 1.1.2), not counting a cell entered, never left, blank unchanged; worst case per length (p. 46) | Visited cells, start cells included, per input | Measures differ by at most `k`; our bound is `O(S)` in his for `S ≥ 1`; at `S = 0` no block simulation keeps storage unused |
 | Object | Languages, `L(M)` | Functions | A language is its characteristic function |
 | Constants | `O(T)`, `O(S)` | `3w·T`, `(2w + 1)·S`, `w = ⌈log₂ (\|Γ\| + 1)⌉` | Explicit; his `\|Σ\|` = our `\|Γ\| + 1` |
-| Not checked | Storage-tape geometry, `L(M)`'s acceptance condition, input-head conventions | | The per-run simulation does not depend on them |
+| Storage tapes | One-way infinite (Def. 1.1.1, Andras 2026-12-21) | Two-way, `ℤ`-indexed; the simulator's heads reach cells `−1` and `−2` (a round returns to the block's left edge; a halting decision step moves left) | Deviation: the construction is not literally in his model; a one-way version needs the blocks shifted right, not formalised (#4711) |
+| Not checked | Left-end behaviour and head start (Def. 1.1.1), `L(M)`'s acceptance condition, input-head conventions | | |
 
 ### Arora and Barak 2007 web draft, Claim 1.8 (`sources/AroraBarak07.md`)
 
@@ -106,5 +107,5 @@ if they differ from the abstract, record what the proofs say.
   The two differ by at most `k`, which matters only for constant space.
 - **Space measure.** Visited cells (CSLib, Reischuk) differ from ever-nonblank cells
   (Arora–Barak Def. 4.1, a source issue in the audit).
-- **One-way vs two-way tapes.** The Isabelle entries and Arora–Barak use one-way tapes; CSLib
+- **One-way vs two-way tapes.** The Isabelle entries, Arora–Barak and Reischuk (Def. 1.1.1) use one-way tapes; CSLib
   uses two-way tapes. No conversion is formalised (Arora–Barak Claim 1.11 is "not located").
